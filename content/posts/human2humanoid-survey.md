@@ -1,8 +1,8 @@
 ---
 title: Human2Humanoid 调研笔记：从人体动作到人形机器人全身运动控制
 date: 2026-12-24
-tags: [Human2Humanoid, Motion Retargeting, Motion Tracking, BFM, Humanoid, VLA]
-summary: 围绕数据鸿沟、运动学鸿沟、动力学控制鸿沟与环境鸿沟，系统梳理人形机器人动作数据集、动作重定向（GMR / OmniRetarget / GVHMR 等）、General Motion Tracking（OmniH2O / TWIST / BeyondMimic / BFM-Zero / SONIC 等）、感知全身运动跟踪，并补充 2026 下半年最新前沿进展（生成-跟踪统一、场景语义交互 HOI2ROI/GRAIL 与全身 VLA）。
+tags: [Human2Humanoid, SuperSONIC, Motion Retargeting, Motion Tracking, BFM, VLA]
+summary: 围绕数据鸿沟、运动学鸿沟、动力学控制鸿沟与环境鸿沟，系统梳理人形机器人动作数据集、动作重定向、General Motion Tracking、感知全身运动跟踪，并重点剖析 2026 下半年最新前沿进展——以 NVIDIA GEAR SuperSONIC 为核心主线，联合串联 DynaFlow+、GRAIL、HOI2ROI、EgoLoAF 与 Holo-M。
 ---
 
 参考 ：[Human2Humanoid](https://zhuanlan.zhihu.com/p/2092972430201460158)
@@ -833,11 +833,55 @@ P-BFM（Perceptive Behavioral Foundation Models）
 
 - 感知仍停留在几何层面：高程图和深度图告诉机器人哪里高、哪里低，却分不清障碍和要交互的物体。从“适配地形”走向“与场景交互”，是下一个门槛。
 
-## 五、最新前沿进展（2026 下半年）：生成-跟踪统一、场景交互与全身 VLA
+## 五、最新前沿进展（2026 下半年）：SuperSONIC 全栈演进、生成-跟踪统一与全身 VLA
 
-截至 2026 年底，围绕前文留下的三大瓶颈——**分层架构的执行鸿沟与训练成本**、**从几何避障迈向场景/物体语义交互**、**以及脱离动捕与遥操作的数据飞轮**——社区涌现出一批标志性工作。它们正推动 Human2Humanoid 从“像人一样在地形上行走”迈向“在真实室内外环境中自主完成全身移动操作（Loco-Manipulation）”。
+截至 2026 年底，围绕前文留下的三大瓶颈——**分层架构的执行鸿沟与训练成本**、**从几何避障迈向场景/物体语义交互**、**以及脱离动捕与遥操作的数据飞轮**——社区涌现出一批标志性工作。其中，NVIDIA GEAR 在 2026 年底推出的 **SuperSONIC** 极具代表性，它将第三章的通用运动跟踪基座、第四章的感知地形适应以及顶层的全身物体操作与 VLA 规划收束进同一套全栈框架中，成为了串联当前多条技术路线的核心枢纽。
 
-### 5.1 生成与跟踪的深度融合：可微动力学与高效闭环学习
+### 5.1 重点专题：SuperSONIC —— 统一感知技能与全身移动操作的全栈范式
+
+#### SuperSONIC（NVIDIA GEAR, 2026.12）
+
+- 链接：[https://nvlabs.github.io/SuperSONIC/](https://nvlabs.github.io/SuperSONIC/)（配套开源全身控制生态：[NVlabs/GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl)）
+
+- 论文：*SuperSONIC: Scaling and Unifying Perceptive Skills for Humanoid Loco-manipulation*
+
+- 任务：突破初代 SONIC 仅擅长“平地盲跟踪”的局限，用单一统一策略框架同时完成**未知室内环境的自主导航、上下楼梯与复杂地形通行、以及开门/拉抽屉/抓放整理等全身移动操作（Loco-Manipulation）**。
+
+- 原理（**System 0 / System 1 / System 2 三层全栈架构 + 统一双 Token 接口**）：
+
+    - **System 0（底层全身控制器，50 Hz）**：承袭 SONIC 的大规模强化学习路线，在 NVIDIA Isaac Lab 中使用 PPO 训练，负责将抽象的压缩 Token 实时翻译为 Unitree G1 全机 29 个自由度的关节目标，保障高动态平衡、物理接地与自然步态。
+
+    - **System 1（纯视觉感知策略，短时程规划）**：VLA 风格的视觉-空间策略（提供基于 GR00T / 流匹配与自回归等主干实现），直接读取**头部与双腕多路 RGB 图像**及本体状态，无需依赖预先构建的高精深度地图或离线场景网格，滚动规划未来约 1.6 秒的全身协同动作。
+
+    - **System 2（高层任务编排大脑）**：既支持人类通过平板界面（Tap-to-Interface）或遥操作下发目标，也支持接入外部大视觉语言模型（VLM / Agent），将“清理公寓、跨楼层取物”等长时程语义指令分解为连续的物理技能序列。
+
+    - **核心接口：64D Motion Token + 32D Intention Token**：System 1 不直接预测脆弱的高维关节轨迹，而是向 System 0 输出同步的 **64 维运动 Token**（协调躯干、双腿与双臂的全身姿态）与 **32 维意图 Token**（指定物理交互目标、手部路径与夹爪状态）。这一紧凑潜空间成为连接高层语义感知与底层物理执行的“通用语言”。
+
+- 优点：
+
+    - **技能大一统**：单个统一策略无缝切换穿障行走、爬楼梯、开柜门与桌面抓放，不再需要手工编写状态机或逐任务切换独立控制器。
+
+    - **纯视觉机载实时泛化**：仅靠机载 RGB 视觉与背包边缘算力（NVIDIA Jetson Thor）即可本地闭环运行，零样本泛化到从未见过的真实公寓与复杂室内布局。
+
+- 局限：
+
+    - 官方完整代码与权重目前仍处于待开源状态（Coming soon），且三层全栈框架背后依赖海量仿真与真机混合数据工程，中小团队直接复现门槛极高。
+
+    - 在极端精细灵巧手操作或剧烈非结构化外力冲击下，分层接口的带宽上限（64D + 32D Token）仍面临信息瓶颈。
+
+#### 关联研究联合解读：SuperSONIC 在整条 Human2Humanoid 技术谱系中的坐标
+
+如果把本调研前四章与第五章的各项工作放在一张坐标系里，SuperSONIC 恰好位于四条演进轴线的交汇点：
+
+1. **纵向演进（SONIC 3.3 节 → SuperSONIC 5.1 节）**：初代 SONIC 证明了“扩大动捕数据 + 42M 参数规模 + 通用 Token”能把盲跟踪做成可缩放的通用小脑，但正如第四章 PGMT 评测所揭示的，纯盲跟踪 SONIC 在复杂地形上完成率仅有约 25%。SuperSONIC 保留了 SONIC 的 System 0 肌肉记忆，在上方叠入纯 RGB 驱动的 System 1 与语义编排 System 2，完成了从**“盲跟踪缩放”到“感知移动操作缩放”**的关键一跃。
+
+2. **与感知跟踪/行为基础模型对比（PGMT & P-BFM 4.1–4.2 节）**：PGMT 提出“参考给意图、高程图定执行”，P-BFM 提出“地形无关的 FB 意图空间 + 深度图执行”，二者已经实现了**意图与执行的解耦**，但仍局限于几何级越障。SuperSONIC 则通过 **64D Motion Token + 32D Intention Token** 将“移动姿态”与“手-物操作意图”同时纳入统一潜空间，把意图解耦从“几何避障”推进到了“语义级移动操作”。
+
+3. **与场景交互数据/执行路线互补（GRAIL & HOI2ROI 5.3 节）**：SuperSONIC 依赖大规模仿真与真机交互数据喂养；而同出 NVIDIA 的 **GRAIL** 用视频世界模型 + 3D 资产批量合成 2 万+ 条 4D 交互轨迹，正好补齐上游交互数据稀缺的短板；**HOI2ROI** 则展示了如何在冻结 SONIC 基座的前提下，靠在线潜空间引导与瑕疵感知微调直接修正上游生成轨迹的穿模与漂移——三者共同构成了**“世界模型造数据（GRAIL）— 全栈基座做统一（SuperSONIC）— 潜空间在线纠偏（HOI2ROI）”**的协同生态。
+
+4. **与端到端架构路线对照（DynaFlow+ 5.2 节 & Holo-M 5.4 节）**：面对分层架构固有的接口损耗，社区正沿两条互补路径探索：一侧以 **SuperSONIC** 为代表，坚持工程最稳健的 **System 0/1/2 分层解耦 + 紧凑潜 Token**；另一侧则尝试打破层级边界——**DynaFlow+** 用可微动力学内嵌流匹配把生成与跟踪合为单阶段，**Holo-M** 用分部位离散动作分词器直接打通 LLM 词表与全身动作。两条路线的竞争与融合，将决定下一代通用人形基座模型的最终形态。
+
+### 5.2 生成与跟踪的深度融合：可微动力学与高效闭环学习
 
 前文第四章提到，LMMT 等路线采用“生成器产出参考 + RL 跟踪器执行”的两阶段拼接；而 2026 年下半年，研究重心明显转向**缩短生成与物理执行之间的鸿沟**，以及**大幅压缩感知策略的训练开销**。
 
@@ -891,7 +935,7 @@ P-BFM（Perceptive Behavioral Foundation Models）
 
 - 局限：世界模型在长时程外推和分布外视觉干扰下存在误差累积风险，真机泛化能力仍需在更丰富的室外光照与材质条件下检验。
 
-### 5.2 从几何地形走向场景与物体语义交互（HOI → ROI）
+### 5.3 从几何地形走向场景与物体语义交互（HOI → ROI）
 
 第四章的 PGMT、P-BFM 解决了“不摔倒地跨过障碍”，但机器人仍分不清“要绕开的障碍”和“要搬运/坐下的物体”。2026 年下半年的最新工作开始正面攻克**人-物-场景（HOI）到机器人-物-场景（ROI）**的迁移难题。
 
@@ -927,7 +971,7 @@ P-BFM（Perceptive Behavioral Foundation Models）
 
 - 局限：受限于底层通用跟踪器的动力学极限以及室内感知定位精度，在极高动态的多物体连续交互中仍可能发生失稳。
 
-### 5.3 迈向通用具身大脑：从第一视角视频到全身离散 VLA
+### 5.4 迈向通用具身大脑：从第一视角视频到全身离散 VLA
 
 当底层运动跟踪逐渐成熟为稳定“小脑”，2026 年底的前沿热点迅速向上延伸到**全身视觉-语言-动作模型（Whole-Body VLA）**——如何用自然语言和第一视角视觉直接驱动全身 29+ 自由度协调工作。
 
@@ -965,9 +1009,9 @@ P-BFM（Perceptive Behavioral Foundation Models）
 
 ### 本章小结
 
-- **范式合流**：Generate-Track-Improve、DynaFlow+ 与 Super Visual Mimic 共同指向同一趋势——**动作生成、物理动力学与感知跟踪不再是松散拼接的三段式，而正融合成可微、单阶段、闭环优化的一体化控制基座**。
-- **能力跃迁**：GRAIL 与 HOI2ROI 标志着 Human2Humanoid 正式跨过“纯地形移动”的门槛，进入**带物体与场景语义的室内全身交互（ROI）**阶段。
-- **大脑接轨**：EgoLoAF 与 Holo-M 正在把底层的全身运动跟踪“小脑”与顶层的第一视角视频学习、全身离散 VLA“大脑”接通，让“看人类视频 → 听懂语言指令 → 全身协调干活”成为可能。
+- **全栈统一范式成型**：以 **SuperSONIC** 为代表的三层架构（System 0/1/2）与双 Token 接口（64D Motion + 32D Intention），首次把导航、爬楼与全身物体操作收束进同一纯视觉策略，标志着 Human2Humanoid 正式进入“感知全身移动操作”时代。
+- **分层与端到端双线并进**：在 SuperSONIC 验证分层潜接口工程威力的同时，Generate-Track-Improve、DynaFlow+ 与 Super Visual Mimic 正从另一侧推进**可微动力学、单阶段流匹配与世界模型闭环优化**，不断压缩层级损耗与训练算力成本。
+- **数据与大脑双向打通**：GRAIL（视频世界模型合成 4D 交互）、HOI2ROI（潜空间在线纠偏）、EgoLoAF（第一视角视频可供性）与 Holo-M（全身离散 VLA）正在把底层运动控制“小脑”与顶层世界知识“大脑”全面接通。
 
 ## 结语
 
