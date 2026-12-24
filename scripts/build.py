@@ -238,7 +238,7 @@ def render_shell(title: str, desc: str, body_html: str, base_prefix: str = "", i
         <a href="{base_prefix}index.html#hobbies">个人爱好</a>
         <a href="{base_prefix}index.html#courses">开源与课程</a>
         <a href="{base_prefix}index.html#blog">技术随笔</a>
-        <a href="{base_prefix}index.html#philosophy">哲学思考</a>
+        <a href="{base_prefix}index.html#misc">杂七杂八</a>
       </nav>
       <div class="nav-actions">
         <button type="button" class="icon-btn" id="searchTrigger" aria-label="搜索全站">
@@ -299,12 +299,12 @@ def build():
     for md_file in sorted(POSTS_DIR.glob("*.md"), reverse=True):
         meta, md_body = parse_frontmatter(md_file.read_text(encoding="utf-8"))
         slug = md_file.stem
-        is_phil = meta.get("category", "").lower() == "philosophy"
+        is_misc = meta.get("category", "").lower() in ("philosophy", "misc")
         html_content = markdown_to_html(md_body)
-        posts.append({**meta, "slug": slug, "url": f"posts/{slug}.html", "is_phil": is_phil})
+        posts.append({**meta, "slug": slug, "url": f"posts/{slug}.html", "is_misc": is_misc})
 
-        back_href = "../index.html#philosophy" if is_phil else "../index.html#blog"
-        back_label = "← 返回哲学思考" if is_phil else "← 返回首页随笔列表"
+        back_href = "../index.html#misc" if is_misc else "../index.html#blog"
+        back_label = "← 返回杂七杂八" if is_misc else "← 返回首页随笔列表"
         tags_html = "".join(f'<span class="pill">{esc(t)}</span>' for t in meta["tags"])
         post_page_body = f"""
   <main class="container">
@@ -330,7 +330,7 @@ def build():
         (DIST_DIR / "posts" / f"{slug}.html").write_text(full_post_html, encoding="utf-8")
 
         search_index.append({
-            "type": "哲学思考" if is_phil else "技术随笔",
+            "type": "杂七杂八" if is_misc else "技术随笔",
             "title": meta["title"],
             "desc": meta["summary"],
             "tags": " ".join(meta["tags"]),
@@ -631,8 +631,8 @@ def build():
             for p in post_list
         )
 
-    post_cards = render_post_cards([p for p in posts if not p["is_phil"]])
-    philosophy_cards = render_post_cards([p for p in posts if p["is_phil"]])
+    post_cards = render_post_cards([p for p in posts if not p["is_misc"]])
+    misc_cards = render_post_cards([p for p in posts if p["is_misc"]])
 
     home_body = f"""
   <main class="container">
@@ -770,16 +770,16 @@ def build():
       <div class="cards-2">{"".join(ext_note_cards)}{post_cards}</div>
     </section>
 
-    <!-- 6. Philosophy & Reflections -->
-    <section class="section" id="philosophy">
+    <!-- 6. Odds & Ends (Misc) -->
+    <section class="section" id="misc">
       <div class="section-header">
         <div>
-          <span class="section-kicker">06 · Philosophy &amp; Reflections</span>
-          <h2>哲学思考</h2>
-          <p class="section-desc">在算法、力学与代码之外，追问意识、感知、身体与世界的底层结构（Markdown 文件头添加 category: philosophy 即可自动归入本栏）。</p>
+          <span class="section-kicker">06 · Odds &amp; Ends</span>
+          <h2>杂七杂八</h2>
+          <p class="section-desc">在机器人、代码与公式之外的跨界探索：哲学随想、金融量化、读书笔记与生活观察（Markdown 文件头添加 category: misc 或 category: philosophy 即可自动归入本栏）。</p>
         </div>
       </div>
-      <div class="cards-2">{philosophy_cards}</div>
+      <div class="cards-2">{misc_cards}</div>
     </section>
   </main>"""
 
