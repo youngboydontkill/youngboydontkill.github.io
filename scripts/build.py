@@ -576,7 +576,7 @@ def build():
             <small style="color:var(--text-muted);">{esc(np_info["mood"])}</small>
           </div>
         </div>
-        <div class="music-video-strip">{music_videos}</div>
+        <p style="margin:14px 0;"><a class="btn btn-primary" href="music-videos.html">🎬 我的视频展示 →</a></p>
         <div class="cards-3">{music_cards}</div>
       </div>
 
@@ -620,6 +620,15 @@ def build():
         body_html=home_body,
         base_prefix="",
         include_math=False,
+    )
+    videos_body = f"""<main class="container" style="padding-top:96px;padding-bottom:64px;">
+      <p><a href="index.html#hobbies">← 返回主页</a></p>
+      <h1>🎬 视频展示</h1>
+      <div class="music-video-strip">{music_videos}</div>
+    </main>"""
+    (DIST_DIR / "music-videos.html").write_text(
+        render_shell(title=f"视频展示 · {site['name']}", desc="我的视频展示", body_html=videos_body),
+        encoding="utf-8",
     )
     (DIST_DIR / "index.html").write_text(home_html, encoding="utf-8")
     (DIST_DIR / "assets" / "search-index.json").write_text(
