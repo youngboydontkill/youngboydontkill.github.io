@@ -34,7 +34,7 @@
       "degree": "控制科学与工程 · 硕士（全日制）· 航天学院",
       "location": "哈尔滨",
       "highlights": [
-        "研究方向：人形机器人复杂地形多风格行走控制（T-GMP）、端到端多地形导航与全身运控（Guide-Walk）",
+        "研究方向：跨传感器仿真深度真实化与在线感知（Diffusion Teacher → CNN Student）、人形机器人复杂地形多风格行走（T-GMP）与端到端导航（Guide-Walk）",
         "仿真与真机栈：熟练掌握 Isaac Gym、Isaac Lab、Gauss Gym、mjlab 强化学习训练与全尺寸人形真机部署",
         "持续跟踪机器人学习、具身智能与视觉感知领域前沿论文，快速梳理技术演进脉络并复现核心方法"
       ],
@@ -61,6 +61,18 @@
     { "date": "2023.08", "title": "全国大学生光电设计大赛（创意赛）", "level": "东北赛区银奖" }
   ],
   "research_and_competitions": [
+    {
+      "category": "research",
+      "categoryLabel": "科研经历",
+      "period": "2026.11 · 硕士研究课题",
+      "title": "从扩散模型到在线感知：跨传感器适配的仿真深度真实化研究",
+      "org": "哈尔滨工业大学 · 航天学院",
+      "role": "核心研究",
+      "summary": "针对腿足/人形机器人深度观测的感知 Sim-to-Real 域差异与跨相机型号偏移问题，提出基于冻结 Stable Diffusion 主干的轻量化微调框架（Attention LoRA + U-Net Spatial Adapter + 128维 Sensor Embedding）与三辅助头联合监督（Validity / Confidence / Edge），并通过离线 Diffusion Teacher 生成配对样本蒸馏轻量 CNN Student，实现兼顾局部几何真实度与机载在线实时推理的深度感知适配。",
+      "metrics": ["Diffusion Teacher", "LoRA + Spatial Adapter", "Cross-Sensor Depth", "CNN Distillation"],
+      "link": "posts/cross-sensor-depth-sim2real.html",
+      "linkText": "查看课题整理详情 →"
+    },
     {
       "category": "research",
       "categoryLabel": "科研经历",
