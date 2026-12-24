@@ -533,6 +533,61 @@ def build():
             "url": "index.html#courses",
         })
 
+    # Section 4b: GitHub Starred Repositories Directory (categories on homepage -> detail pages under stars/)
+    stars_path = CONTENT_DIR / "stars.json"
+    stars_data = json.loads(stars_path.read_text(encoding="utf-8")) if stars_path.exists() else {"categories": []}
+    star_cats = stars_data.get("categories", [])
+    total_stars = sum(len(cat.get("repos", [])) for cat in star_cats)
+    github_user = stars_data.get("githubUser", "youngboydontkill")
+
+    star_dir_cards = []
+    for cat in star_cats:
+        c_repos = cat.get("repos", [])
+        h_pills = "".join(f'<span class="pill">{esc(t)}</span>' for t in cat.get("highlights", []))
+        cat_url = f"stars/{cat['slug']}.html"
+        star_dir_cards.append(f"""
+        <article class="glass-card hoverable course-card accent-{esc(cat.get("accent", "sky"))}">
+          <div>
+            <span class="period-badge">{esc(cat.get("icon", "📁"))} {len(c_repos)} 个仓库</span>
+            <h3><a href="{esc(cat_url)}" style="color:var(--text);">{esc(cat["title"])}</a></h3>
+            <small style="display:block;color:var(--text-muted);font-size:0.78rem;margin-bottom:8px;">{esc(cat.get("enTitle", ""))}</small>
+            <p>{esc(cat["summary"])}</p>
+          </div>
+          <div>
+            <div class="tag-cloud" style="margin-bottom:12px;">{h_pills}</div>
+            <div class="course-links">
+              <a class="course-btn primary" href="{esc(cat_url)}">进入目录查看 ({len(c_repos)}) →</a>
+            </div>
+          </div>
+        </article>""")
+        search_index.append({
+            "type": "Star 目录",
+            "title": f"{cat.get('icon', '')} {cat['title']}",
+            "desc": cat["summary"],
+            "tags": "github star 开源 目录 " + cat.get("enTitle", "") + " " + " ".join(cat.get("highlights", [])),
+            "url": cat_url,
+        })
+        for r in c_repos:
+            search_index.append({
+                "type": "Star 仓库",
+                "title": r["name"],
+                "desc": f"[{cat['title']}] {r.get('desc', '')}",
+                "tags": f"github star {r.get('lang', '')} {cat['title']} {cat.get('enTitle', '')}",
+                "url": cat_url,
+            })
+
+    star_dir_section = ""
+    if star_cats:
+        star_dir_section = f"""
+      <div class="star-dir-header">
+        <div>
+          <h3>⭐ GitHub Star 开源仓库分类目录</h3>
+          <p>整理自 GitHub 账户 <code>{esc(github_user)}</code> 的 {total_stars} 个 Star 仓库，按 {len(star_cats)} 大研究与工程领域归档，点击任意目录查看完整仓库清单。</p>
+        </div>
+        <a class="course-btn" href="stars/index.html">查看全部 {total_stars} 个仓库 →</a>
+      </div>
+      <div class="cards-3">{"".join(star_dir_cards)}</div>"""
+
     # Section 5: Blog Posts Grid & External Notes (e.g., Feishu Wiki)
     ext_note_cards = []
     for n in profile.get("external_notes", []):
@@ -700,6 +755,7 @@ def build():
         </div>
       </div>
       <div class="cards-3">{"".join(course_cards)}</div>
+      {star_dir_section}
     </section>
 
     <!-- 5. Blog / Digital Garden Notes -->
@@ -743,6 +799,100 @@ def build():
         render_shell(title=f"视频展示 · {site['name']}", desc="我的视频展示", body_html=videos_body),
         encoding="utf-8",
     )
+    if star_cats:
+        stars_out = DIST_DIR / "stars"
+        stars_out.mkdir(parents=True, exist_ok=True)
+
+        def build_star_nav(active_slug: str) -> str:
+            all_cls = "star-nav-pill active" if active_slug == "all" else "star-nav-pill"
+            pills = [f'<a class="{all_cls}" href="index.html">全部 ({total_stars})</a>']
+            for sc in star_cats:
+                cls = "star-nav-pill active" if active_slug == sc["slug"] else "star-nav-pill"
+                pills.append(
+                    f'<a class="{cls}" href="{esc(sc["slug"])}.html">{esc(sc.get("icon", "📁"))} {esc(sc["title"])} ({len(sc.get("repos", []))})</a>'
+                )
+            return f'<nav class="star-nav" aria-label="Star 仓库分类导航">{"".join(pills)}</nav>'
+
+        def render_repo_card(r: dict) -> str:
+            meta_bits = []
+            st_cnt = r.get("stars", 0)
+            if isinstance(st_cnt, int):
+                meta_bits.append(f'<span class="pill">★ {st_cnt:,}</span>')
+            elif st_cnt:
+                meta_bits.append(f'<span class="pill">★ {esc(st_cnt)}</span>')
+            lang = (r.get("lang") or "").strip()
+            if lang and lang != "—":
+                meta_bits.append(f'<span class="pill">{esc(lang)}</span>')
+            return f"""
+          <article class="glass-card hoverable star-repo-card">
+            <div>
+              <div class="star-repo-head">
+                <h3 class="star-repo-name"><a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["name"])}</a></h3>
+                <div class="star-meta">{"".join(meta_bits)}</div>
+              </div>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-muted);line-height:1.58;">{esc(r.get("desc", ""))}</p>
+            </div>
+            <div class="course-links">
+              <a class="course-btn primary" href="{esc(r["url"])}" target="_blank" rel="noopener">前往 GitHub 仓库 ↗</a>
+            </div>
+          </article>"""
+
+        all_sections_html = []
+        for sc in star_cats:
+            repo_cards_html = "".join(render_repo_card(r) for r in sc.get("repos", []))
+            cat_body = f"""
+  <main class="container" style="padding-top:96px;padding-bottom:72px;">
+    <p style="margin-bottom:14px;"><a href="../index.html#courses">← 返回主页 · 开源仓库与在线课程</a></p>
+    <div class="glass-card" style="padding:28px 30px;margin-bottom:22px;">
+      <span class="period-badge">{esc(sc.get("icon", "📁"))} {len(sc.get("repos", []))} 个 Star 仓库 · 更新于 {esc(stars_data.get("updatedAt", ""))}</span>
+      <h1 style="margin:10px 0 6px;font-size:clamp(1.6rem,3vw,2.1rem);">{esc(sc.get("icon", ""))} {esc(sc["title"])}</h1>
+      <div style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px;">{esc(sc.get("enTitle", ""))}</div>
+      <p style="margin:0;color:var(--text-muted);">{esc(sc["summary"])}</p>
+    </div>
+    {build_star_nav(sc["slug"])}
+    <div class="cards-2">{repo_cards_html}</div>
+  </main>"""
+            (stars_out / f"{sc['slug']}.html").write_text(
+                render_shell(
+                    title=f"{sc['title']} · GitHub Stars · {site['name']}",
+                    desc=sc["summary"],
+                    body_html=cat_body,
+                    base_prefix="../",
+                    include_math=False,
+                ),
+                encoding="utf-8",
+            )
+            all_sections_html.append(f"""
+    <section id="{esc(sc["slug"])}" style="margin-top:34px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:1.32rem;">{esc(sc.get("icon", ""))} {esc(sc["title"])} <small style="color:var(--text-muted);font-weight:600;">({len(sc.get("repos", []))})</small></h2>
+        <a href="{esc(sc["slug"])}.html" style="font-size:0.86rem;font-weight:700;">单独查看此目录 →</a>
+      </div>
+      <div class="cards-2">{repo_cards_html}</div>
+    </section>""")
+
+        all_stars_body = f"""
+  <main class="container" style="padding-top:96px;padding-bottom:72px;">
+    <p style="margin-bottom:14px;"><a href="../index.html#courses">← 返回主页 · 开源仓库与在线课程</a></p>
+    <div class="glass-card" style="padding:28px 30px;margin-bottom:22px;">
+      <span class="period-badge">⭐ GitHub Stars · 共 {total_stars} 个仓库 · {len(star_cats)} 大分类</span>
+      <h1 style="margin:10px 0 6px;font-size:clamp(1.6rem,3vw,2.1rem);">GitHub Star 开源仓库总览</h1>
+      <p style="margin:0;color:var(--text-muted);">整理自 <a href="https://github.com/{esc(github_user)}?tab=stars" target="_blank" rel="noopener">github.com/{esc(github_user)}</a>（更新于 {esc(stars_data.get("updatedAt", ""))}），涵盖人形运控、感知跑酷、仿真与 VLA、SLAM、AI Agent、科研 Skills 与效率工具。</p>
+    </div>
+    {build_star_nav("all")}
+    {"".join(all_sections_html)}
+  </main>"""
+        (stars_out / "index.html").write_text(
+            render_shell(
+                title=f"GitHub Star 仓库总览 · {site['name']}",
+                desc=f"整理自 {github_user} 的 {total_stars} 个 GitHub Star 开源仓库分类导航。",
+                body_html=all_stars_body,
+                base_prefix="../",
+                include_math=False,
+            ),
+            encoding="utf-8",
+        )
+
     (DIST_DIR / "index.html").write_text(home_html, encoding="utf-8")
     (DIST_DIR / "assets" / "search-index.json").write_text(
         json.dumps(search_index, ensure_ascii=False, indent=2), encoding="utf-8"

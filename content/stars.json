@@ -1,0 +1,171 @@
+{
+  "updatedAt": "2026-12-24",
+  "githubUser": "youngboydontkill",
+  "categories": [
+    {
+      "slug": "humanoid-motion-tracking",
+      "title": "人形全身运控与动作跟踪",
+      "enTitle": "Humanoid Whole-Body Control & Motion Tracking",
+      "icon": "🤖",
+      "accent": "sky",
+      "summary": "聚焦人形机器人全身动作跟踪、可微世界模型加速训练、Sim-to-Real 对齐与高动态运动模仿。",
+      "highlights": ["SuperMimic", "ASAP", "BeyondMimic", "MimicNow"],
+      "repos": [
+        { "name": "HybridRobotics/supermimic", "url": "https://github.com/HybridRobotics/supermimic", "lang": "Python", "stars": 2486, "desc": "基于单一可微世界模型的人形全身动作跟踪框架（SuperMimic）" },
+        { "name": "HybridRobotics/whole_body_tracking", "url": "https://github.com/HybridRobotics/whole_body_tracking", "lang": "Python", "stars": 2444, "desc": "HybridRobotics / BeyondMimic 全身动作跟踪开源代码库" },
+        { "name": "LeCAR-Lab/ASAP", "url": "https://github.com/LeCAR-Lab/ASAP", "lang": "Python", "stars": 2153, "desc": "[RSS 2025] 对齐仿真与真实物理的高动态人形全身技能框架" },
+        { "name": "amazon-far/holosoma", "url": "https://github.com/amazon-far/holosoma", "lang": "Python", "stars": 1806, "desc": "Amazon FAR 人形全身运动控制与动作重定向开源套件" },
+        { "name": "zita-ch/supermimic_vibed", "url": "https://github.com/zita-ch/supermimic_vibed", "lang": "Python", "stars": 921, "desc": "SuperMimic 轻量复现，约 1.5 GPUh 通过 LAFAN 动作跟踪" },
+        { "name": "CuboiLeo/SuperMimic-Reproduced", "url": "https://github.com/CuboiLeo/SuperMimic-Reproduced", "lang": "Python", "stars": 476, "desc": "基于 mjlab / MuJoCo-Warp 的 SuperMimic（arXiv:2610.28480）独立复现" },
+        { "name": "Roboparty/PartyMimic", "url": "https://github.com/Roboparty/PartyMimic", "lang": "Python", "stars": 330, "desc": "快速、精确、通用的人形动作模仿（Humanoid Mimic）框架" },
+        { "name": "sailab-ai/NablaMimic", "url": "https://github.com/sailab-ai/NablaMimic", "lang": "Shell", "stars": 264, "desc": "基于可微物理仿真的超高效人形运动控制" },
+        { "name": "nico-bohlinger/xmimic", "url": "https://github.com/nico-bohlinger/xmimic", "lang": "Python", "stars": 238, "desc": "基于 JAX 重构的 BlinkMimic 世界模型训练器，1 分钟内完成 Unitree G1 全身跟踪训练" },
+        { "name": "jiashunwang/Hybrid-Motion-Imitation", "url": "https://github.com/jiashunwang/Hybrid-Motion-Imitation", "lang": "Python", "stars": 201, "desc": "GfR（RSS 2026）与 HIL（TOG 2026）混合动作模仿非官方复现与扩展" },
+        { "name": "fan-ziqi/anymotion", "url": "https://github.com/fan-ziqi/anymotion", "lang": "Python", "stars": 196, "desc": "声明式全身轨迹优化（AnyTO）与可微世界模型跟踪（BlinkMimic 2）" },
+        { "name": "wangyenjen/MimicNow", "url": "https://github.com/wangyenjen/MimicNow", "lang": "Python", "stars": 99, "desc": "基于世界模型课程学习（World-Model Curricula）的分钟级全覆盖大规模动作跟踪" },
+        { "name": "bytepioneerX/Acp_supermimic_vibed", "url": "https://github.com/bytepioneerX/Acp_supermimic_vibed", "lang": "", "stars": 84, "desc": "ACP 复现 + SuperMimic，面向 Unitree G1 移动、接触规划与跑酷全身控制" },
+        { "name": "Gamma-Robot/ECHO", "url": "https://github.com/Gamma-Robot/ECHO", "lang": "Python", "stars": 69, "desc": "ECHO：面向人形全身控制的上下文行为基础模型（In-Context BFM）官方实现" },
+        { "name": "kaibohex/muscle-supermimic", "url": "https://github.com/kaibohex/muscle-supermimic", "lang": "Python", "stars": 65, "desc": "mjlab 上面向肌肉驱动人形机器人的 SuperMimic 全身动作跟踪" },
+        { "name": "fan-ziqi/pace-sim2real-mjlab", "url": "https://github.com/fan-ziqi/pace-sim2real-mjlab", "lang": "Python", "stars": 42, "desc": "PACE：基于 mjlab 的足式机器人 Sim-to-Real 迁移框架" },
+        { "name": "LeCAR-Lab/FADA", "url": "https://github.com/LeCAR-Lab/FADA", "lang": "Python", "stars": 16, "desc": "LeCAR-Lab 人形控制与物理自适应研究代码" }
+      ]
+    },
+    {
+      "slug": "perceptive-parkour-retarget",
+      "title": "感知运控、跑酷、重定向与动作生成",
+      "enTitle": "Perceptive Control, Parkour, Retargeting & Motion Gen",
+      "icon": "👁️",
+      "accent": "violet",
+      "summary": "覆盖地形感知全身跑酷、视觉深度估计基座、人体动作重建、统一动作重定向与扩散动作生成。",
+      "highlights": ["P-BFM", "PHP Parkour", "GVHMR", "Fast-FoundationStereo"],
+      "repos": [
+        { "name": "nv-tlabs/kimodo", "url": "https://github.com/nv-tlabs/kimodo", "lang": "Python", "stars": 4764, "desc": "Kimodo：面向高质量人体与人形机器人的运动学动作扩散生成模型" },
+        { "name": "zju3dv/GVHMR", "url": "https://github.com/zju3dv/GVHMR", "lang": "Jupyter Notebook", "stars": 2422, "desc": "[SIGGRAPH Asia 2024 / TPAMI 2026] 重力视角坐标系下的世界级人体动作重建" },
+        { "name": "NVlabs/Fast-FoundationStereo", "url": "https://github.com/NVlabs/Fast-FoundationStereo", "lang": "Python", "stars": 1672, "desc": "[CVPR 2026] 实时零样本双目立体匹配与深度估计基座模型" },
+        { "name": "nv-tlabs/ardy", "url": "https://github.com/nv-tlabs/ardy", "lang": "Python", "stars": 1203, "desc": "ARDY：基于混合表征的自回归扩散交互式人体动作生成" },
+        { "name": "apple-aiml-research/ml-halo", "url": "https://github.com/apple-aiml-research/ml-halo", "lang": "Python", "stars": 582, "desc": "HALO：来自 Apple AIML 的基于仿真感知人形动作控制与生成" },
+        { "name": "hanyang9/UMR", "url": "https://github.com/hanyang9/UMR", "lang": "Python", "stars": 542, "desc": "UMR（Unified Motion Retargeting）统一动作重定向官方代码库" },
+        { "name": "ChengShiest/LAST-ViT", "url": "https://github.com/ChengShiest/LAST-ViT", "lang": "Python", "stars": 478, "desc": "[CVPR 2026] Vision Transformer 视觉表征增强（LAST-ViT）官方 PyTorch 实现" },
+        { "name": "amazon-far/php_parkour", "url": "https://github.com/amazon-far/php_parkour", "lang": "Python", "stars": 347, "desc": "[RSS 2026] PHP：通过动作匹配拼接高动态人类技能的感知人形跑酷" },
+        { "name": "leggedrobotics/defm", "url": "https://github.com/leggedrobotics/defm", "lang": "Python", "stars": 345, "desc": "DeFM（Depth Foundation Model）深度感知基础模型源码与预训练权重" },
+        { "name": "leggedrobotics/ame2_minimal", "url": "https://github.com/leggedrobotics/ame2_minimal", "lang": "Python", "stars": 277, "desc": "ETH Legged Robotics AME-2 感知运动控制官方精简复现" },
+        { "name": "Roboparty/P-BFM", "url": "https://github.com/Roboparty/P-BFM", "lang": "Python", "stars": 147, "desc": "P-BFM：地形自适应感知行为基础模型（动作跟踪、目标到达与遥操作）" },
+        { "name": "amazon-far/forget-me-not", "url": "https://github.com/amazon-far/forget-me-not", "lang": "Python", "stars": 121, "desc": "Forget-Me-Not：结合大规模强化学习的长时程视觉记忆人形控制" },
+        { "name": "lucidrains/light-loco-parkour", "url": "https://github.com/lucidrains/light-loco-parkour", "lang": "Python", "stars": 80, "desc": "Light-Loco-Parkour 多技能蒸馏通用感知全身移动实现" },
+        { "name": "Hellod035/Now_You_See_That", "url": "https://github.com/Hellod035/Now_You_See_That", "lang": "", "stars": 75, "desc": "面向复杂环境的纯视觉驱动人形机器人运动控制" },
+        { "name": "liuyufei-nubot/GeoLoco", "url": "https://github.com/liuyufei-nubot/GeoLoco", "lang": "Python", "stars": 70, "desc": "GeoLoco：几何感知足式/人形机器人运动控制代码库" },
+        { "name": "Yutang-Lin/FIBER", "url": "https://github.com/Yutang-Lin/FIBER", "lang": "", "stars": 28, "desc": "FIBER：面向通用人形移动操作的动作对齐潜空间规划官方实现" }
+      ]
+    },
+    {
+      "slug": "sim-worldmodel-vla",
+      "title": "仿真引擎、世界模型与具身 VLA",
+      "enTitle": "Simulators, World Models & Embodied VLA",
+      "icon": "🌍",
+      "accent": "emerald",
+      "summary": "汇集 GPU 可微/并行物理仿真平台、世界模型合成数据管线与开源 VLA 具身策略。",
+      "highlights": ["mjlab", "ProtoMotions", "GRAIL", "open-pi-zero"],
+      "repos": [
+        { "name": "mujocolab/mjlab", "url": "https://github.com/mujocolab/mjlab", "lang": "Python", "stars": 3578, "desc": "由 MuJoCo-Warp 驱动、兼容 Isaac Lab API 的强化学习与机器人研究平台" },
+        { "name": "NVlabs/ProtoMotions", "url": "https://github.com/NVlabs/ProtoMotions", "lang": "Python", "stars": 2540, "desc": "NVIDIA GPU 加速的物理模拟数字人与人形机器人仿真学习框架" },
+        { "name": "galilai-group/stable-worldmodel", "url": "https://github.com/galilai-group/stable-worldmodel", "lang": "Python", "stars": 2358, "desc": "面向可复现世界模型研究与评测的开源平台" },
+        { "name": "allenzren/open-pi-zero", "url": "https://github.com/allenzren/open-pi-zero", "lang": "Python", "stars": 1542, "desc": "Physical Intelligence π0 视觉-语言-动作（VLA）模型开源复现" },
+        { "name": "alibaba-damo-academy/RynnVLA-002", "url": "https://github.com/alibaba-damo-academy/RynnVLA-002", "lang": "Python", "stars": 1147, "desc": "达摩院 RynnVLA-002：统一视觉-语言-动作与世界模型" },
+        { "name": "project-instinct/InstinctLab", "url": "https://github.com/project-instinct/InstinctLab", "lang": "Python", "stars": 905, "desc": "Project-Instinct 人形感知强化学习与跑酷仿真训练框架" },
+        { "name": "NVlabs/GRAIL", "url": "https://github.com/NVlabs/GRAIL", "lang": "Python", "stars": 665, "desc": "NVIDIA GRAIL：基于世界模型全数字合成人形移动操作 4D 数据的管线" },
+        { "name": "project-instinct/InstinctMJ", "url": "https://github.com/project-instinct/InstinctMJ", "lang": "Python", "stars": 412, "desc": "InstinctLab 在 mjlab 上的原生移植版本" },
+        { "name": "embodied-ai-nexus/Eden", "url": "https://github.com/embodied-ai-nexus/Eden", "lang": "Python", "stars": 404, "desc": "面向 Real2Sim2Real 的多物理 Agent 原生机器人学习框架" },
+        { "name": "Motphys/MotrixLab", "url": "https://github.com/Motphys/MotrixLab", "lang": "Python", "stars": 186, "desc": "Motphys 通用机器人强化学习训练架构" },
+        { "name": "sailab-ai/NablaEngine", "url": "https://github.com/sailab-ai/NablaEngine", "lang": "Python", "stars": 158, "desc": "面向 Unitree G1 的快速精确可微 GPU 物理引擎（支持 JAX 与 PyTorch）" },
+        { "name": "SageCao1125/Mamba-Policy", "url": "https://github.com/SageCao1125/Mamba-Policy", "lang": "Python", "stars": 30, "desc": "[IROS 2025] 基于混合选择性状态空间模型的高效 3D 扩散策略" }
+      ]
+    },
+    {
+      "slug": "slam-navigation-lio",
+      "title": "SLAM、激光视觉里程计与路径规划",
+      "enTitle": "SLAM, LIO/VIO & Trajectory Planning",
+      "icon": "🧭",
+      "accent": "amber",
+      "summary": "机器人自主定位建图与运动规划基石，涵盖激光-视觉-惯性紧耦合里程计与多机协同 SLAM。",
+      "highlights": ["FAST-LIVO2", "VINS-Mono", "Point-LIO", "Fast-Planner"],
+      "repos": [
+        { "name": "HKUST-Aerial-Robotics/VINS-Mono", "url": "https://github.com/HKUST-Aerial-Robotics/VINS-Mono", "lang": "C++", "stars": 6098, "desc": "经典鲁棒通用单目视觉-惯性状态估计器（VINS-Mono）" },
+        { "name": "hku-mars/FAST-LIVO2", "url": "https://github.com/hku-mars/FAST-LIVO2", "lang": "C++", "stars": 5002, "desc": "港大 MARS 实验室快速直接激光-惯性-视觉紧耦合里程计" },
+        { "name": "HKUST-Aerial-Robotics/Fast-Planner", "url": "https://github.com/HKUST-Aerial-Robotics/Fast-Planner", "lang": "C++", "stars": 3479, "desc": "港科大经典鲁棒高效四旋翼前端搜索与后端 B 样条轨迹规划器" },
+        { "name": "hku-mars/Point-LIO", "url": "https://github.com/hku-mars/Point-LIO", "lang": "C++", "stars": 1412, "desc": "高带宽逐点更新激光-惯性里程计（Point-LIO）" },
+        { "name": "zlwang7/S-FAST_LIO", "url": "https://github.com/zlwang7/S-FAST_LIO", "lang": "C++", "stars": 802, "desc": "精简版 FAST-LIO 实现，附带详尽中文源码解析与注释" },
+        { "name": "hku-mars/Swarm-LIO2", "url": "https://github.com/hku-mars/Swarm-LIO2", "lang": "C++", "stars": 478, "desc": "[T-RO 2024] 去中心化高效多机集群激光-惯性里程计" },
+        { "name": "NeBula-Autonomy/LAMP", "url": "https://github.com/NeBula-Autonomy/LAMP", "lang": "C++", "stars": 383, "desc": "NASA JPL / NeBula 多机器人协同 SLAM 系统" },
+        { "name": "CoffeeKumazaki/arXiv", "url": "https://github.com/CoffeeKumazaki/arXiv", "lang": "", "stars": 91, "desc": "自动驾驶与机器人导航相关前沿论文检索与分享仓库" }
+      ]
+    },
+    {
+      "slug": "agent-llm-infra",
+      "title": "AI Agent、RUA/CUA 与基模工程",
+      "enTitle": "AI Agents, RUA/CUA & LLM Infra",
+      "icon": "🧠",
+      "accent": "sky",
+      "summary": "涵盖 Robot-Use-Agent / GUI 智能体、大规模基模分布式训练、RAG、代码智能与 Agent 工程框架。",
+      "highlights": ["uni-robot-agent", "Megatron-LM", "freefall", "GitNexus"],
+      "repos": [
+        { "name": "NousResearch/hermes-agent", "url": "https://github.com/NousResearch/hermes-agent", "lang": "Python", "stars": 275835, "desc": "具备持续记忆与自我演进能力的个人 AI Agent 框架" },
+        { "name": "ultraworkers/claw-code", "url": "https://github.com/ultraworkers/claw-code", "lang": "Rust", "stars": 194132, "desc": "纯 AI Agent 自治开发与维护的 Rust 代码工程实验" },
+        { "name": "github/spec-kit", "url": "https://github.com/github/spec-kit", "lang": "Python", "stars": 156737, "desc": "GitHub 官方规范驱动开发（Spec-Driven Development）工具包" },
+        { "name": "KnowifyLab/Understand-Anything", "url": "https://github.com/KnowifyLab/Understand-Anything", "lang": "TypeScript", "stars": 97505, "desc": "将任意代码库转化为可交互探索搜索的知识图谱工具" },
+        { "name": "mvanhorn/last30days-skill", "url": "https://github.com/mvanhorn/last30days-skill", "lang": "Python", "stars": 87191, "desc": "跨 Reddit、X、YouTube、GitHub 的 Agentic 热点社媒调研 Skill" },
+        { "name": "HKUDS/DeepTutor", "url": "https://github.com/HKUDS/DeepTutor", "lang": "Python", "stars": 68982, "desc": "DeepTutor 终身个性化 AI 导师系统与开源文档" },
+        { "name": "bojieli/ai-agent-book", "url": "https://github.com/bojieli/ai-agent-book", "lang": "Python", "stars": 62050, "desc": "《深入理解 AI Agent：设计原理与工程实践》开源全书、PDF 与配套代码" },
+        { "name": "abhigyanpatwari/GitNexus", "url": "https://github.com/abhigyanpatwari/GitNexus", "lang": "TypeScript", "stars": 49291, "desc": "零服务器代码智能知识图谱引擎（GitNexus）" },
+        { "name": "walidboulanouar/freefall", "url": "https://github.com/walidboulanouar/freefall", "lang": "Python", "stars": 42002, "desc": "OpenAI Skydive 开源替代方案：语音 + 屏幕 GUI 智能体" },
+        { "name": "google-research/timesfm", "url": "https://github.com/google-research/timesfm", "lang": "Python", "stars": 36629, "desc": "Google Research 预训练时间序列预测基础模型（TimesFM）" },
+        { "name": "HKUDS/RAG-Anything", "url": "https://github.com/HKUDS/RAG-Anything", "lang": "Python", "stars": 25823, "desc": "一体化多模态 RAG 检索增强生成框架" },
+        { "name": "NVIDIA/Megatron-LM", "url": "https://github.com/NVIDIA/Megatron-LM", "lang": "Python", "stars": 18874, "desc": "NVIDIA 大规模生成式 AI 分布式预训练与后训练框架" },
+        { "name": "Open-RUA/uni-robot-agent", "url": "https://github.com/Open-RUA/uni-robot-agent", "lang": "Python", "stars": 797, "desc": "跨环境统一的 Robot-Use-Agent（RUA）控制 Harness 框架" },
+        { "name": "OpenDCAI/Robodive", "url": "https://github.com/OpenDCAI/Robodive", "lang": "Python", "stars": 180, "desc": "面向机器人交互与自主控制的 Agentic / CUA 开源探索项目" }
+      ]
+    },
+    {
+      "slug": "research-skills-papers",
+      "title": "具身论文导航、科研写作与 Agent Skills",
+      "enTitle": "Papers, Academic Writing & Research Skills",
+      "icon": "📚",
+      "accent": "violet",
+      "summary": "人形与 BFM 领域论文索引、精读笔记、哈工大论文模板，以及辅助科研绘图、写作与评审的 Agent Skills。",
+      "highlights": ["awesome-humanoid", "awesome-bfm", "nature-skills", "hithesis"],
+      "repos": [
+        { "name": "Imbad0202/academic-research-skills", "url": "https://github.com/Imbad0202/academic-research-skills", "lang": "Python", "stars": 61660, "desc": "覆盖调研 → 写作 → 审稿 → 修改全流程的学术科研 Agent Skills" },
+        { "name": "Yuan1z0825/nature-skills", "url": "https://github.com/Yuan1z0825/nature-skills", "lang": "Python", "stars": 58105, "desc": "面向 Nature 级论文学术表达与科研绘图的 Agent Skill" },
+        { "name": "wanshuiyin/Auto-claude-code-research-in-sleep", "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep", "lang": "Python", "stars": 21271, "desc": "ARIS：跨模型评审循环的轻量级自主机器学习科研 Skills" },
+        { "name": "alshedivat/al-folio", "url": "https://github.com/alshedivat/al-folio", "lang": "HTML", "stars": 16443, "desc": "简洁美观、响应式的学术个人主页 Jekyll 模板" },
+        { "name": "nicobailon/visual-explainer", "url": "https://github.com/nicobailon/visual-explainer", "lang": "JavaScript", "stars": 11905, "desc": "自动生成架构图、HTML 解说页、数据表与幻灯片的 Agent Skill" },
+        { "name": "YanjieZe/awesome-humanoid-robot-learning", "url": "https://github.com/YanjieZe/awesome-humanoid-robot-learning", "lang": "Python", "stars": 2943, "desc": "人形机器人学习领域最全论文与开源项目导航列表" },
+        { "name": "Kiterlin/anti-defensive-writing", "url": "https://github.com/Kiterlin/anti-defensive-writing", "lang": "PowerShell", "stars": 2799, "desc": "去除防御性表述、强化英文学术与技术行文力度的写作 Skill" },
+        { "name": "hithesis/hithesis", "url": "https://github.com/hithesis/hithesis", "lang": "TeX", "stars": 2510, "desc": "哈尔滨工业大学学位毕业论文官方 LaTeX 模板（hithesis）" },
+        { "name": "cclank/lanshu-animated-architecture-diagram", "url": "https://github.com/cclank/lanshu-animated-architecture-diagram", "lang": "Python", "stars": 1085, "desc": "高级手绘风动态架构图生成 Skill" },
+        { "name": "bahayonghang/academic-writing-skills", "url": "https://github.com/bahayonghang/academic-writing-skills", "lang": "Python", "stars": 624, "desc": "学术论文格式校验、语法润色、去 AI 味与参考文献整理工具箱" },
+        { "name": "Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Job", "url": "https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Job", "lang": "", "stars": 488, "desc": "Xbotics 具身智能社区全网求职与岗位信息汇总" },
+        { "name": "friedrichyuan/awesome-bfm-papers", "url": "https://github.com/friedrichyuan/awesome-bfm-papers", "lang": "", "stars": 353, "desc": "行为基础模型（BFM）论文、教程、Slides 与开源项目精选" },
+        { "name": "ImChong/Robot_Learning_Paper_Notebooks", "url": "https://github.com/ImChong/Robot_Learning_Paper_Notebooks", "lang": "JavaScript", "stars": 60, "desc": "人形机器人学习论文精读笔记，配有学习路线图、交互演示与讲解" }
+      ]
+    },
+    {
+      "slug": "tools-productivity",
+      "title": "效率工具、文献管理与跨界探索",
+      "enTitle": "Productivity Tools & Cross-Domain Exploration",
+      "icon": "🛠️",
+      "accent": "emerald",
+      "summary": "日常文档解析、Zotero MCP 文献助手、终端小工具以及 AI 量化投资与自动化工作流探索。",
+      "highlights": ["markitdown", "zotero-mcp", "ai-berkshire", "termview"],
+      "repos": [
+        { "name": "microsoft/markitdown", "url": "https://github.com/microsoft/markitdown", "lang": "Python", "stars": 204109, "desc": "微软开源：将 PDF、PPTX、Word 等各类文件一键转换为 Markdown" },
+        { "name": "harry0703/MoneyPrinterTurbo", "url": "https://github.com/harry0703/MoneyPrinterTurbo", "lang": "Python", "stars": 150596, "desc": "利用 AI 大模型与自动化工作流一键生成高清短视频" },
+        { "name": "ZhuLinsen/daily_stock_analysis", "url": "https://github.com/ZhuLinsen/daily_stock_analysis", "lang": "Python", "stars": 78671, "desc": "LLM 驱动的多市场股票智能分析、新闻聚合与决策看板系统" },
+        { "name": "soxoj/maigret", "url": "https://github.com/soxoj/maigret", "lang": "Python", "stars": 42193, "desc": "跨数千网站的开源用户名 OSINT 信息聚合检索工具" },
+        { "name": "xbtlin/ai-berkshire", "url": "https://github.com/xbtlin/ai-berkshire", "lang": "HTML", "stars": 17548, "desc": "AI 时代的伯克希尔：多 Agent 并行价值投资研究框架" },
+        { "name": "hoochanlon/fq-book", "url": "https://github.com/hoochanlon/fq-book", "lang": "Shell", "stars": 9948, "desc": "网络代理、隧道与协议底层原理解析开源电子书" },
+        { "name": "cookjohn/zotero-mcp", "url": "https://github.com/cookjohn/zotero-mcp", "lang": "TypeScript", "stars": 1319, "desc": "Zotero MCP 插件：让 AI 助手直接检索与阅读本地文献库" },
+        { "name": "fan-ziqi/termview", "url": "https://github.com/fan-ziqi/termview", "lang": "Rust", "stars": 9, "desc": "Rust 编写的轻量级终端可视化查看小工具" }
+      ]
+    }
+  ]
+}

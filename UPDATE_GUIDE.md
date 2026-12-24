@@ -99,7 +99,8 @@ git push origin main
 `hobbies.fitness`：`split`（训练分化）、`stats`（数据卡片）、`logs`（训练记录）。
 
 ### 2.9 开源仓库 / 课程
-在 `profile.json` 的 `courses_and_repos` 数组中，复制一条已有条目，改名称、描述、链接、标签即可。
+- **自建课程与仓库**：在 `profile.json` 的 `courses_and_repos` 数组中，复制一条已有条目，改名称、描述、链接、标签即可。
+- **GitHub Star 分类目录**：维护在 `content/stars.json` 中（按分类对象组织 `slug / title / enTitle / icon / accent / summary / highlights / repos`）。主页 `#courses` 板块只展示分类目录卡片，执行 `python scripts/build.py` 并推送后会自动生成 `dist/stars/<slug>.html` 与 `dist/stars/index.html` 仓库列表页。
 
 ### 2.10 技术随笔与外部笔记（Markdown / 飞书文档）
 - **飞书等外部笔记**：在 `profile.json` 的 `external_notes` 数组里按已有格式追加 `name / badge / accent / description / siteUrl / tags`，会以与开源教程相同的卡片形式显示在「技术随笔与笔记」板块中。
