@@ -1124,3 +1124,11 @@ a:hover {
 .post-toc a:hover { color: var(--accent); }
 .prose ol { margin: 10px 0 14px 22px; }
 .prose li.sub-item { margin-left: 20px; list-style-type: circle; }
+
+/* Post tables & figure captions */
+.post-figcaption { font-size: 0.82rem; color: var(--text-muted); margin-top: 8px; padding: 0 8px 2px; line-height: 1.5; }
+.table-wrap { width: 100%; overflow-x: auto; margin: 18px 0 22px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 540px; }
+.table-wrap th, .table-wrap td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.table-wrap th { background: rgba(99, 102, 241, 0.08); font-weight: 700; color: var(--text); white-space: nowrap; }
+.table-wrap tr:last-child td { border-bottom: none; }

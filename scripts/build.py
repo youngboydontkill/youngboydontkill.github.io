@@ -70,16 +70,19 @@ def markdown_to_html(md_text: str) -> str:
     text = re.sub(r"(?<!\\)\$(?!\s)([^\n$]+?)(?<!\s)\$", save_im, text)
 
     def fmt_inline(s: str) -> str:
-        s = re.sub(
-            r"!\[([^\]]*)\]\(([^)]+)\)",
-            lambda m: (
-                f'<figure class="post-figure photo-frame" data-img="{html.escape(m.group(2), quote=True)}" '
-                f'data-caption="{html.escape(m.group(1), quote=True)}">'
-                f'<img src="{html.escape(m.group(2), quote=True)}" alt="{html.escape(m.group(1), quote=True)}" loading="lazy">'
-                f'</figure>'
-            ),
-            s,
-        )
+        def render_img(m):
+            alt_raw, src_raw = m.group(1).strip(), m.group(2).strip()
+            cap_html = ""
+            if alt_raw and not re.search(r"\.(jpg|jpeg|png|webp|gif)$", alt_raw, re.IGNORECASE):
+                cap_html = f'<figcaption class="post-figcaption">{html.escape(alt_raw)}</figcaption>'
+            return (
+                f'<figure class="post-figure photo-frame" data-img="{html.escape(src_raw, quote=True)}" '
+                f'data-caption="{html.escape(alt_raw, quote=True)}">'
+                f'<img src="{html.escape(src_raw, quote=True)}" alt="{html.escape(alt_raw, quote=True)}" loading="lazy">'
+                f'{cap_html}</figure>'
+            )
+
+        s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", render_img, s)
         s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
         s = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<em>\1</em>", s)
         s = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
@@ -154,10 +157,27 @@ def markdown_to_html(md_text: str) -> str:
                 i += 1
             out.append("<ol>\n" + "\n".join(items) + "\n</ol>")
             continue
+        if s.startswith("|") and i + 1 < n and re.match(r"^\|[\s:|-]+\|?$", lines[i + 1].strip()):
+            def split_row(row_str):
+                r = row_str.strip().strip("|")
+                return [c.strip() for c in r.split("|")]
+            headers = split_row(s)
+            i += 2
+            body_rows = []
+            while i < n and lines[i].strip().startswith("|"):
+                body_rows.append(split_row(lines[i]))
+                i += 1
+            thead = "<thead><tr>" + "".join(f"<th>{fmt_inline(h)}</th>" for h in headers) + "</tr></thead>"
+            tbody = "<tbody>" + "".join(
+                "<tr>" + "".join(f"<td>{fmt_inline(c)}</td>" for c in row) + "</tr>"
+                for row in body_rows
+            ) + "</tbody>"
+            out.append(f'<div class="table-wrap"><table>{thead}{tbody}</table></div>')
+            continue
         para = []
         while i < n:
             cur = lines[i].strip()
-            if not cur or re.match(r"^(#{1,4}\s+|-\s+|\d+\.\s+|!\[|@@(CB|M)_\d+@@$)", cur):
+            if not cur or cur == "---" or cur.startswith("> ") or cur.startswith("|") or re.match(r"^(#{1,4}\s+|-\s+|\d+\.\s+|!\[|@@(CB|M)_\d+@@$)", cur):
                 break
             para.append(fmt_inline(cur))
             i += 1
