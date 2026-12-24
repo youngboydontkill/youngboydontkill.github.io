@@ -407,6 +407,11 @@ def build():
         for m in music["shelves"]
     )
 
+    music_videos = "".join(
+        f'<figure class="music-video"><video controls preload="metadata" playsinline src="{esc(v["src"])}"></video><figcaption>🎬 {esc(v["title"])} · {esc(v["caption"])}</figcaption></figure>'
+        for v in music.get("videos", [])
+    )
+
     fit = hobbies["fitness"]
     fit_stats = "".join(
         f"""
@@ -571,6 +576,7 @@ def build():
             <small style="color:var(--text-muted);">{esc(np_info["mood"])}</small>
           </div>
         </div>
+        <div class="music-video-strip">{music_videos}</div>
         <div class="cards-3">{music_cards}</div>
       </div>
 

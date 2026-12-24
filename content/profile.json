@@ -190,6 +190,7 @@
       ]
     },
     "music": {
+      "videos": [ { "src": "videos/music_01.mp4", "title": "音乐演奏 · Performance", "caption": "我的音乐片段" } ],
       "intro": "写代码与推公式时离不开的背景能量场。这里记录近期循环的专辑、歌单与听歌随想（后续可随时补充你的真实歌单与最爱歌手）。",
       "nowPlaying": {
         "title": "待填入你最近单曲循环的歌名",
