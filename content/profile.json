@@ -65,6 +65,18 @@
     {
       "category": "research",
       "categoryLabel": "科研经历",
+      "period": "2026.11 — 至今",
+      "title": "TeleAI 全身运控实习生",
+      "org": "TeleAI（中国电信人工智能研究院）",
+      "role": "全身运控实习生",
+      "summary": "参与人形机器人全身运动控制方向的研究与实机落地工作。",
+      "metrics": ["Whole-Body Control", "Humanoid", "Sim-to-Real"],
+      "link": "",
+      "linkText": ""
+    },
+    {
+      "category": "research",
+      "categoryLabel": "科研经历",
       "period": "2026.11 · 硕士研究课题",
       "title": "从扩散模型到在线感知：跨传感器适配的仿真深度真实化研究",
       "org": "哈尔滨工业大学 · 航天学院",
