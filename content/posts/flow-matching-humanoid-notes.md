@@ -1,6 +1,6 @@
 ---
 title: 从最优传输流匹配到人形机器人全身运动控制：我的学习地图
-date: 2026-12-24
+date: 2026-11-27
 tags: [Robotics, Humanoid, Flow Matching, Diffusion]
 summary: 当生成式模型的向量场不再推动二维像素，而是驱动 30 自由度双足人形机器人的关节力矩时，控制理论与生成模型交汇出了怎样的火花？
 ---

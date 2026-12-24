@@ -1,6 +1,6 @@
 ---
 title: 胡塞尔现象学中的意向学与意象结构：从意识的指向性到图像意识
-date: 2026-12-24
+date: 2026-12-01
 category: philosophy
 tags: [Husserl, Phenomenology, Intentionality, Bildbewusstsein, Philosophy, Embodied Cognition]
 summary: 系统梳理埃德蒙德·胡塞尔现象学中最核心的“意向学（Intentionalität）”与“意象/图像意识（Bildbewusstsein & Phantasie）”理论：拆解 Noesis/Noema 对应结构、空意向与直观充实、悬置还原、图像意识三重层次与中和变样，并探讨其与当代具身智能及世界模型的跨世纪共鸣。

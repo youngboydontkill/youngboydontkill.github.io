@@ -1,6 +1,6 @@
 ---
 title: Human2Humanoid 调研笔记：从人体动作到人形机器人全身运动控制
-date: 2026-12-24
+date: 2026-12-19
 tags: [Human2Humanoid, SuperSONIC, Motion Retargeting, Motion Tracking, BFM, VLA]
 summary: 围绕数据鸿沟、运动学鸿沟、动力学控制鸿沟与环境鸿沟，系统梳理人形机器人动作数据集、动作重定向、General Motion Tracking、感知全身运动跟踪，重点剖析 2026 下半年最新前沿进展（SuperSONIC、DynaFlow+、GRAIL、HOI2ROI、EgoLoAF、Holo-M），并结合 X/Twitter 与学术界大佬争鸣深度探讨基模对具身智能的冲击与未来趋势预测。
 ---
