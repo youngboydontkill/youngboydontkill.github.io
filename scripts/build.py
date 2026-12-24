@@ -110,6 +110,17 @@ def markdown_to_html(md_text: str) -> str:
             out.append(fmt_inline(s))
             i += 1
             continue
+        if s == "---":
+            out.append("<hr>")
+            i += 1
+            continue
+        if s.startswith("> "):
+            bq = []
+            while i < n and lines[i].strip().startswith("> "):
+                bq.append(fmt_inline(lines[i].strip()[2:].strip()))
+                i += 1
+            out.append("<blockquote><p>" + "<br>".join(bq) + "</p></blockquote>")
+            continue
         m_img = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", s)
         if m_img:
             out.append(fmt_inline(s))
