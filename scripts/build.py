@@ -461,7 +461,32 @@ def build():
             "url": "index.html#courses",
         })
 
-    # Section 5: Blog Posts Grid
+    # Section 5: Blog Posts Grid & External Notes (e.g., Feishu Wiki)
+    ext_note_cards = []
+    for n in profile.get("external_notes", []):
+        ntags = "".join(f'<span class="pill">{esc(t)}</span>' for t in n.get("tags", []))
+        ext_note_cards.append(f"""
+        <article class="glass-card hoverable course-card accent-{esc(n.get("accent", "sky"))}">
+          <div>
+            <span class="period-badge">{esc(n.get("badge", "外部笔记"))}</span>
+            <h3>{esc(n["name"])}</h3>
+            <p>{esc(n["description"])}</p>
+          </div>
+          <div>
+            <div class="tag-cloud" style="margin-bottom:12px;">{ntags}</div>
+            <div class="course-links">
+              <a class="course-btn primary" href="{esc(n["siteUrl"])}" target="_blank" rel="noopener">📄 打开飞书文档阅读 ↗</a>
+            </div>
+          </div>
+        </article>""")
+        search_index.append({
+            "type": "外部笔记",
+            "title": n["name"],
+            "desc": n["description"],
+            "tags": "笔记 飞书 " + " ".join(n.get("tags", [])),
+            "url": "index.html#blog",
+        })
+
     post_cards = "".join(
         f"""
         <article class="glass-card hoverable post-card">
@@ -610,7 +635,7 @@ def build():
           <p class="section-desc">往 content/posts/ 放入 Markdown 文件，推送后由 GitHub Actions 自动编译上线（支持 KaTeX 公式与代码高亮）。</p>
         </div>
       </div>
-      <div class="cards-2">{post_cards}</div>
+      <div class="cards-2">{"".join(ext_note_cards)}{post_cards}</div>
     </section>
   </main>"""
 

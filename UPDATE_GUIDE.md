@@ -101,8 +101,9 @@ git push origin main
 ### 2.9 开源仓库 / 课程
 在 `profile.json` 的 `courses_and_repos` 数组中，复制一条已有条目，改名称、描述、链接、标签即可。
 
-### 2.10 技术随笔（Markdown）
-在 `content/posts/` 新建 `xxx.md`，文件头必须有：
+### 2.10 技术随笔与外部笔记（Markdown / 飞书文档）
+- **飞书等外部笔记**：在 `profile.json` 的 `external_notes` 数组里按已有格式追加 `name / badge / accent / description / siteUrl / tags`，会以与开源教程相同的卡片形式显示在「技术随笔与笔记」板块中。
+- **站内 Markdown 随笔**：在 `content/posts/` 新建 `xxx.md`，文件头必须有：
 ```markdown
 ---
 title: 文章标题
