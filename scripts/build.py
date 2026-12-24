@@ -238,6 +238,7 @@ def render_shell(title: str, desc: str, body_html: str, base_prefix: str = "", i
         <a href="{base_prefix}index.html#hobbies">个人爱好</a>
         <a href="{base_prefix}index.html#courses">开源与课程</a>
         <a href="{base_prefix}index.html#blog">技术随笔</a>
+        <a href="{base_prefix}index.html#philosophy">哲学思考</a>
       </nav>
       <div class="nav-actions">
         <button type="button" class="icon-btn" id="searchTrigger" aria-label="搜索全站">
@@ -298,15 +299,18 @@ def build():
     for md_file in sorted(POSTS_DIR.glob("*.md"), reverse=True):
         meta, md_body = parse_frontmatter(md_file.read_text(encoding="utf-8"))
         slug = md_file.stem
+        is_phil = meta.get("category", "").lower() == "philosophy"
         html_content = markdown_to_html(md_body)
-        posts.append({**meta, "slug": slug, "url": f"posts/{slug}.html"})
+        posts.append({**meta, "slug": slug, "url": f"posts/{slug}.html", "is_phil": is_phil})
 
+        back_href = "../index.html#philosophy" if is_phil else "../index.html#blog"
+        back_label = "← 返回哲学思考" if is_phil else "← 返回首页随笔列表"
         tags_html = "".join(f'<span class="pill">{esc(t)}</span>' for t in meta["tags"])
         post_page_body = f"""
   <main class="container">
     <div class="article-wrap">
       <div style="margin-bottom:16px;">
-        <a class="btn btn-secondary" href="../index.html#blog">← 返回首页随笔列表</a>
+        <a class="btn btn-secondary" href="{back_href}">{back_label}</a>
       </div>
       <article class="glass-card article-card">
         <div class="post-date">{esc(meta["date"])}</div>
@@ -326,7 +330,7 @@ def build():
         (DIST_DIR / "posts" / f"{slug}.html").write_text(full_post_html, encoding="utf-8")
 
         search_index.append({
-            "type": "技术随笔",
+            "type": "哲学思考" if is_phil else "技术随笔",
             "title": meta["title"],
             "desc": meta["summary"],
             "tags": " ".join(meta["tags"]),
@@ -555,8 +559,9 @@ def build():
             "url": "index.html#blog",
         })
 
-    post_cards = "".join(
-        f"""
+    def render_post_cards(post_list):
+        return "".join(
+            f"""
         <article class="glass-card hoverable post-card">
           <div>
             <div class="post-date">{esc(p["date"])}</div>
@@ -568,8 +573,11 @@ def build():
             <a href="{esc(p["url"])}" style="font-size:0.86rem;font-weight:700;">阅读全文 →</a>
           </div>
         </article>"""
-        for p in posts
-    )
+            for p in post_list
+        )
+
+    post_cards = render_post_cards([p for p in posts if not p["is_phil"]])
+    philosophy_cards = render_post_cards([p for p in posts if p["is_phil"]])
 
     home_body = f"""
   <main class="container">
@@ -704,6 +712,18 @@ def build():
         </div>
       </div>
       <div class="cards-2">{"".join(ext_note_cards)}{post_cards}</div>
+    </section>
+
+    <!-- 6. Philosophy & Reflections -->
+    <section class="section" id="philosophy">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">06 · Philosophy &amp; Reflections</span>
+          <h2>哲学思考</h2>
+          <p class="section-desc">在算法、力学与代码之外，追问意识、感知、身体与世界的底层结构（Markdown 文件头添加 category: philosophy 即可自动归入本栏）。</p>
+        </div>
+      </div>
+      <div class="cards-2">{philosophy_cards}</div>
     </section>
   </main>"""
 

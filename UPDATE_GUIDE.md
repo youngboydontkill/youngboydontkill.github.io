@@ -103,7 +103,7 @@ git push origin main
 
 ### 2.10 技术随笔与外部笔记（Markdown / 飞书文档）
 - **飞书等外部笔记**：在 `profile.json` 的 `external_notes` 数组里按已有格式追加 `name / badge / accent / description / siteUrl / tags`，会以与开源教程相同的卡片形式显示在「技术随笔与笔记」板块中。
-- **站内 Markdown 随笔**：在 `content/posts/` 新建 `xxx.md`，文件头必须有：
+- **站内 Markdown 随笔 / 哲学思考**：在 `content/posts/` 新建 `xxx.md`（若在文件头加上 `category: philosophy`，会自动归入首页「06 · 哲学思考」栏目；不加则归入「05 · 技术随笔与笔记」），文件头必须有：
 ```markdown
 ---
 title: 文章标题
