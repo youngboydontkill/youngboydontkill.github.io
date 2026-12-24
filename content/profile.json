@@ -3,16 +3,16 @@
     "name": "杨鑫 · Xin Yang (Edison)",
     "handle": "@youngboydontkill",
     "title": "杨鑫 (Xin Yang / Edison) · Digital Garden & Personal Homepage",
-    "tagline": "哈尔滨工业大学航天学院控制科学与工程硕士在读。专注人形机器人复杂地形全身运动控制、Sim-to-Real 强化学习、感知运控与扩散/流匹配模型；代码之外，也热爱摄影、音乐与健身。",
-    "location": "哈尔滨工业大学 · 航天学院 | 四川 · 绵阳",
-    "email": "2021112909@stu.hit.edu.cn",
+    "tagline": "哈尔滨工业大学航天学院控制科学与工程硕士在读。关注人形机器人全身运动控制、复杂地形自主导航、具身视觉感知与生成式模型；科研之外，也热爱摄影、音乐与健身。",
+    "location": "China",
+    "email": "",
     "github": "https://github.com/youngboydontkill",
-    "avatarInitials": "YX",
+    "avatarInitials": "ED",
     "statusText": "HIT 控制科学与工程硕士 · 人形机器人运动控制与具身智能",
     "focusTags": [
       "Humanoid Whole-Body Control",
       "Sim-to-Real RL",
-      "Isaac Lab / mjlab",
+      "Navigation & Perception",
       "Diffusion & Flow Matching",
       "LiDAR-IMU SLAM",
       "C++ / Python",
@@ -21,7 +21,7 @@
       "Fitness"
     ],
     "stats": [
-      { "value": "95.58", "label": "本科综绩 · 专业第 4" },
+      { "value": "3+ 项", "label": "人形科研课题探索" },
       { "value": "5 项", "label": "国家级/赛区级奖项" },
       { "value": "3 套", "label": "自建在线专题课程" },
       { "value": "4+ 平台", "label": "Isaac / mjlab / MuJoCo" }
@@ -31,26 +31,26 @@
     {
       "period": "2025.09 — 至今",
       "school": "哈尔滨工业大学（Harbin Institute of Technology）",
-      "degree": "控制科学与工程 · 硕士（全日制）· 航天学院",
+      "degree": "控制科学与工程 · 硕士 · 航天学院",
       "location": "哈尔滨",
       "highlights": [
-        "研究方向：跨传感器仿真深度真实化与在线感知（Diffusion Teacher → CNN Student）、人形机器人复杂地形多风格行走（T-GMP）与端到端导航（Guide-Walk）",
-        "仿真与真机栈：熟练掌握 Isaac Gym、Isaac Lab、Gauss Gym、mjlab 强化学习训练与全尺寸人形真机部署",
-        "持续跟踪机器人学习、具身智能与视觉感知领域前沿论文，快速梳理技术演进脉络并复现核心方法"
+        "研究方向：人形机器人全身运动控制、复杂地形自主导航与具身视觉感知",
+        "技术实践：熟悉主流强化学习仿真训练平台（Isaac Gym / Isaac Lab / Gauss Gym / mjlab）及人形机器人实机部署",
+        "学术积累：持续跟踪机器人学习、具身智能与视觉感知前沿进展，注重理论推演与系统复现"
       ],
-      "tags": ["M.S. Student", "Control Science & Engineering", "Humanoid RL"]
+      "tags": ["M.S. Student", "Control Science & Engineering", "Humanoid Robotics"]
     },
     {
       "period": "2021.09 — 2025.06",
       "school": "哈尔滨工业大学（Harbin Institute of Technology）",
-      "degree": "智能装备与系统 · 工学学士（全日制）· 航天学院",
+      "degree": "智能装备与系统 · 工学学士 · 航天学院",
       "location": "哈尔滨",
       "highlights": [
-        "综合学分绩：95.58 · 专业排名：4 · 哈尔滨工业大学优秀毕业生",
-        "RoboMaster 机甲大师战队核心研发（辅助瞄准系统第一负责人、哨兵导航组组长），获全国一等奖与全国 12 强",
-        "扎实掌握 C++、Python、CMake、Git 与 Linux 下的机器人感知、SLAM 与运动控制开发调试"
+        "哈尔滨工业大学优秀毕业生，具备扎实的控制理论、机器人感知与系统开发基础",
+        "RoboMaster 机甲大师战队核心研发人员，参与多届全国赛事算法研发与实机落地",
+        "熟悉 C++、Python、CMake、Git 及 Linux 平台下的机器人感知、SLAM 与运动控制开发"
       ],
-      "tags": ["GPA 95.58", "Rank 4", "Outstanding Graduate"]
+      "tags": ["B.Eng.", "Outstanding Graduate", "RoboMaster"]
     }
   ],
   "awards": [

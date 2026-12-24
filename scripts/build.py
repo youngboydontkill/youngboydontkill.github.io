@@ -487,7 +487,7 @@ def build():
         </div>
         <div class="social-row">
           <a class="social-chip" href="{esc(site["github"])}" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="social-chip" href="mailto:{esc(site["email"])}">Email ✉</a>
+          {f'<a class="social-chip" href="mailto:{esc(site["email"])}">Email ✉</a>' if site.get("email") else '<a class="social-chip" href="#courses">开源课程 ↗</a>'}
         </div>
       </aside>
     </section>
