@@ -173,7 +173,7 @@
   "hobbies": {
     "photography": {
       "intro": "在算法与代码的理性世界之外，用快门定格光影、街头情绪与山海瞬间。后续只需把你的实拍照片放到 static/photos/ 并在 profile.json 替换图片路径即可自动展示。",
-      "gear": ["主机身（待补充）", "常用镜头（待补充）", "后期风格：光影与街头纪实"],
+      "gear": ["机身：Nikon Zf", "镜头：NIKKOR Z 24-200mm", "镜头：NIKKOR Z 40mm f/2 SE"],
       "photos": [
         {
           "title": "暮色城市天际线（示例占位）",
