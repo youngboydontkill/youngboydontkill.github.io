@@ -1,5 +1,5 @@
 ---
-title: 欢迎来到 youngX 的数字花园：关于技术、研究与热爱的记录
+title: 欢迎来到 Edison 的数字花园：关于技术、研究与热爱的记录
 date: 2026-12-24
 tags: [Digital Garden, Embodied AI, Reflection]
 summary: 这座个人站点由纯 Python 静态生成器与 GitHub Actions 驱动，既是我沉淀 Robotics、Diffusion 与 LLM 硬核笔记的地方，也是记录摄影、音乐与健身日常的空间。

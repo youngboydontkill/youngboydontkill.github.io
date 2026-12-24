@@ -1,4 +1,4 @@
-# Xin Yang (youngX) · 个人数字花园与博客
+# Xin Yang (Edison) · 个人数字花园与博客
 
 线上地址：https://youngboydontkill.github.io/
 

@@ -1,5 +1,5 @@
 """
-Zero-dependency Python Static Site Generator for Xin Yang (youngX) Digital Garden.
+Zero-dependency Python Static Site Generator for Xin Yang (Edison) Digital Garden.
 Reads content/profile.json + content/posts/*.md -> outputs SEO-friendly static HTML to dist/.
 Runs in < 0.2s in GitHub Actions with Python 3 standard library only!
 """
@@ -162,7 +162,7 @@ def render_shell(title: str, desc: str, body_html: str, base_prefix: str = "", i
     <div class="nav-inner">
       <a class="brand" href="{base_prefix}index.html">
         <span class="brand-avatar">YX</span>
-        <span>Xin Yang · youngX</span>
+        <span>Xin Yang · Edison</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="{base_prefix}index.html#education">教育经历</a>
@@ -183,7 +183,7 @@ def render_shell(title: str, desc: str, body_html: str, base_prefix: str = "", i
   {body_html}
 
   <footer class="footer">
-    <p>© 2026 Xin Yang (youngX) · Digital Garden built with Python Static Generator &amp; GitHub Actions</p>
+    <p>© 2026 Xin Yang (Edison) · Digital Garden built with Python Static Generator &amp; GitHub Actions</p>
   </footer>
 
   <!-- Instant Search Modal -->
@@ -464,7 +464,7 @@ def build():
     <section class="hero-grid">
       <div class="glass-card hero-main">
         <div class="status-pill"><span class="status-dot"></span>{esc(site["statusText"])}</div>
-        <h1>Hi, I'm <span class="gradient-text">Xin Yang (youngX)</span></h1>
+        <h1>Hi, I'm <span class="gradient-text">Xin Yang (Edison)</span></h1>
         <p class="hero-tagline">{esc(site["tagline"])}</p>
         <div class="tag-cloud">{focus_pills}</div>
         <div class="hero-cta-row">
