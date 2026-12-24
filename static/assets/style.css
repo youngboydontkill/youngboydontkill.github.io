@@ -423,10 +423,10 @@ a:hover {
 }
 
 .exp-photo-thumb {
-  flex: 0 0 auto;
-  width: 200px;
-  scroll-snap-align: start;
-  height: 130px;
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  height: 320px;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -438,7 +438,7 @@ a:hover {
 .exp-photo-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.3s ease;
 }
 
@@ -1109,3 +1109,5 @@ a:hover {
 .music-video{flex:0 0 min(100%,420px);margin:0;scroll-snap-align:start}
 .music-video video{width:100%;max-height:420px;border-radius:12px;background:#000;border:1px solid var(--border)}
 .music-video figcaption{font-size:.8rem;color:var(--text-muted);margin-top:6px}
+
+.exp-photo-thumb:hover img{transform:none}
