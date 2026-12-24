@@ -8,6 +8,7 @@
     "email": "",
     "github": "https://github.com/youngboydontkill",
     "avatarInitials": "ED",
+    "avatarImage": "photos/avatar_hero.jpg",
     "statusText": "HIT 控制科学与工程硕士 · 人形机器人运动控制与具身智能",
     "focusTags": [
       "Humanoid Whole-Body Control",
@@ -106,6 +107,7 @@
       "role": "核心成员",
       "summary": "复现浙大 SSR 基于深度的感知运控算法并迁移至 mjlab 训练，完成仿真到真机部署全流程，单一策略稳定通过斜坡、起伏、台阶等复杂地形；部署 NVIDIA Fast-Foundation-Stereo 双目基座模型至边缘端，利用双目 IR 无噪深度图显著缩小 Sim-to-Real Gap。",
       "metrics": ["mjlab", "Fast-Foundation-Stereo", "Depth RL", "Sim-to-Real"],
+      "photos": [],
       "link": "",
       "linkText": ""
     },
@@ -118,6 +120,9 @@
       "role": "队长",
       "summary": "基于 Isaac Lab 搭建高保真仿真训练环境，针对全尺寸人形机器人平衡控制与姿态调整需求设计 PPO 强化学习方案，实现跨越斜坡、台阶、碎石路面等多地形能力；完成算法在 Isaac Gym、Isaac Lab、Gauss Gym、MuJoCo Lab 多平台间的迁移验证。",
       "metrics": ["Isaac Lab", "PPO", "Full-Size Humanoid", "Multi-Platform"],
+      "photos": [
+        { "src": "photos/comp_craic28_humanoid.jpg", "caption": "第 28 届 CRAIC 人形机器人挑战赛 · 实机调试现场" }
+      ],
       "link": "",
       "linkText": ""
     },
@@ -126,10 +131,14 @@
       "categoryLabel": "竞赛经历",
       "period": "2024.08 — 2025.08",
       "title": "RoboMaster 全自动哨兵机器人定位算法研发（全国 12 强）",
-      "org": "RoboMaster 机甲大师超级对抗赛",
+      "org": "RoboMaster 2025 机甲大师超级对抗赛",
       "role": "第一负责人 | 导航组组长",
       "summary": "基于 FAST-LIO2 框架优化激光雷达与 IMU 融合方案，针对高速移动场景提出基于先验地图的定位算法提升动态鲁棒性；基于 PPICP 设计定位初始化点云配准，并引入 Nature 论文 M-detector 进行动态障碍物去除，解决复杂地形点云匹配失败问题。",
       "metrics": ["FAST-LIO2", "PPICP", "M-detector", "LiDAR-IMU SLAM"],
+      "photos": [
+        { "src": "photos/comp_rm2025_team.jpg", "caption": "RoboMaster 2025 战队赛场合影" },
+        { "src": "photos/comp_rm2025_sentry.jpg", "caption": "RoboMaster 2025 全自动哨兵机器人雪地实测" }
+      ],
       "link": "",
       "linkText": ""
     },
@@ -138,10 +147,13 @@
       "categoryLabel": "竞赛经历",
       "period": "2023.08 — 2024.08",
       "title": "RoboMaster 辅助瞄准系统（能量机关）研发（国家一等奖）",
-      "org": "RoboMaster 机甲大师超级对抗赛",
+      "org": "RoboMaster 2024 机甲大师超级对抗赛",
       "role": "第一负责人",
       "summary": "基于单目 PnP 恢复识别目标的三维位置与姿态；基于 Ceres 优化库利用非线性最小二乘对运动数据进行拟合，实时预测弹道落点并解算对应云台控制位姿。",
       "metrics": ["Monocular PnP", "Ceres Solver", "Nonlinear Fitting"],
+      "photos": [
+        { "src": "photos/comp_rm2024.jpg", "caption": "RoboMaster 2024 战队全国一等奖合影" }
+      ],
       "link": "",
       "linkText": ""
     }

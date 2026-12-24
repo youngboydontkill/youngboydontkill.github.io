@@ -301,6 +301,20 @@ def build():
             if exp.get("link")
             else ""
         )
+        # Competition / Research photo strip (clickable lightbox!)
+        exp_photos = exp.get("photos", None)
+        photos_html = ""
+        if exp_photos:
+            thumbs = "".join(
+                f'<div class="exp-photo-thumb photo-frame" data-img="{esc(ph["src"])}" data-caption="{esc(ph["caption"])}">'
+                f'<img src="{esc(ph["src"])}" alt="{esc(ph["caption"])}" loading="lazy">'
+                f'</div>'
+                for ph in exp_photos
+            )
+            photos_html = f'<div class="exp-photo-strip">{thumbs}</div>'
+        elif exp["category"] == "competition":
+            photos_html = '<div class="exp-photo-placeholder">📷 竞赛照片预留位（放入 static/photos/ 即可展示）</div>'
+
         exp_cards.append(f"""
         <article class="glass-card hoverable exp-card" data-exp-cat="{esc(exp["category"])}">
           <div>
@@ -311,6 +325,7 @@ def build():
             <h3 style="margin-top:10px;">{esc(exp["title"])}</h3>
             <div class="exp-meta" style="margin:6px 0 10px;">{esc(exp["org"])} · {esc(exp["role"])}</div>
             <p class="exp-summary">{esc(exp["summary"])}</p>
+            {photos_html}
           </div>
           <div>
             <div class="tag-cloud" style="margin-bottom:10px;">{metrics}</div>
@@ -475,6 +490,7 @@ def build():
       </div>
 
       <aside class="glass-card hero-side">
+        {f'<div class="hero-portrait-wrap photo-frame" data-img="{esc(site["avatarImage"])}" data-caption="{esc(site["name"])}"><img src="{esc(site["avatarImage"])}" alt="{esc(site["name"])}" loading="eager"></div>' if site.get("avatarImage") else ''}
         <div class="profile-mini">
           <div class="avatar-lg">{esc(site["avatarInitials"])}</div>
           <div>
