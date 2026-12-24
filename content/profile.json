@@ -1,97 +1,149 @@
 {
   "site": {
-    "name": "Xin Yang · youngX",
+    "name": "杨鑫 · Xin Yang (youngX)",
     "handle": "@youngboydontkill",
-    "title": "Xin Yang (youngX) · Digital Garden & Personal Blog",
-    "tagline": "探索具身智能、人形机器人运动控制、扩散与流匹配模型，也用镜头、旋律与铁片记录热爱的日常。",
-    "location": "China",
-    "email": "1023447869@qq.com",
+    "title": "杨鑫 (Xin Yang / youngX) · Digital Garden & Personal Homepage",
+    "tagline": "哈尔滨工业大学航天学院控制科学与工程硕士在读。专注人形机器人复杂地形全身运动控制、Sim-to-Real 强化学习、感知运控与扩散/流匹配模型；代码之外，也热爱摄影、音乐与健身。",
+    "location": "哈尔滨工业大学 · 航天学院 | 四川 · 绵阳",
+    "email": "2021112909@stu.hit.edu.cn",
     "github": "https://github.com/youngboydontkill",
     "avatarInitials": "YX",
-    "statusText": "Building Embodied AI & Humanoid Control · 持续补充个人内容中",
+    "statusText": "HIT 控制科学与工程硕士 · 人形机器人运动控制与具身智能",
     "focusTags": [
-      "Embodied AI",
-      "Humanoid Control",
+      "Humanoid Whole-Body Control",
+      "Sim-to-Real RL",
+      "Isaac Lab / mjlab",
       "Diffusion & Flow Matching",
-      "LLM Systems",
+      "LiDAR-IMU SLAM",
+      "C++ / Python",
       "Photography",
       "Music",
       "Fitness"
+    ],
+    "stats": [
+      { "value": "95.58", "label": "本科综绩 · 专业第 4" },
+      { "value": "5 项", "label": "国家级/赛区级奖项" },
+      { "value": "3 套", "label": "自建在线专题课程" },
+      { "value": "4+ 平台", "label": "Isaac / mjlab / MuJoCo" }
     ]
   },
   "education": [
     {
-      "period": "202X.09 — 至今（待补充）",
-      "school": "你的大学 / 研究生院校名称",
-      "degree": "硕士 / 本科 · 机器人工程 / 人工智能 / 自动化",
-      "location": "城市",
+      "period": "2025.09 — 至今",
+      "school": "哈尔滨工业大学（Harbin Institute of Technology）",
+      "degree": "控制科学与工程 · 硕士（全日制）· 航天学院",
+      "location": "哈尔滨",
       "highlights": [
-        "研究方向：具身智能、人形机器人全身运动控制与生成式策略（待补充具体导师/实验室）",
-        "核心课程：欠驱动机器人学、最优控制、强化学习、深度学习、机器人动力学",
-        "荣誉/绩点：GPA / 奖学金信息（待补充）"
+        "研究方向：人形机器人复杂地形多风格行走控制（T-GMP）、端到端多地形导航与全身运控（Guide-Walk）",
+        "仿真与真机栈：熟练掌握 Isaac Gym、Isaac Lab、Gauss Gym、mjlab 强化学习训练与全尺寸人形真机部署",
+        "持续跟踪机器人学习、具身智能与视觉感知领域前沿论文，快速梳理技术演进脉络并复现核心方法"
       ],
-      "tags": ["Robotics", "Control Theory", "Deep Learning"]
+      "tags": ["M.S. Student", "Control Science & Engineering", "Humanoid RL"]
     },
     {
-      "period": "202X.09 — 202X.06（待补充）",
-      "school": "本科院校名称",
-      "degree": "工学学士 · 专业名称",
-      "location": "城市",
+      "period": "2021.09 — 2025.06",
+      "school": "哈尔滨工业大学（Harbin Institute of Technology）",
+      "degree": "智能装备与系统 · 工学学士（全日制）· 航天学院",
+      "location": "哈尔滨",
       "highlights": [
-        "毕业设计 / 核心项目亮点（待补充）",
-        "专业基础：线性代数、概率统计、数值优化、C++ / Python 系统开发"
+        "综合学分绩：95.58 · 专业排名：4 · 哈尔滨工业大学优秀毕业生",
+        "RoboMaster 机甲大师战队核心研发（辅助瞄准系统第一负责人、哨兵导航组组长），获全国一等奖与全国 12 强",
+        "扎实掌握 C++、Python、CMake、Git 与 Linux 下的机器人感知、SLAM 与运动控制开发调试"
       ],
-      "tags": ["Undergraduate", "Mathematics", "Systems"]
+      "tags": ["GPA 95.58", "Rank 4", "Outstanding Graduate"]
     }
+  ],
+  "awards": [
+    { "date": "2026.07", "title": "第 29 届 CRAIC 人形机器人挑战赛", "level": "国家二等奖" },
+    { "date": "2025.08", "title": "第 28 届 CRAIC 人形机器人挑战赛", "level": "国家二等奖" },
+    { "date": "2025.08", "title": "RoboMaster 2026 机甲大师超级对抗赛", "level": "全国 12 强" },
+    { "date": "2024.08", "title": "RoboMaster 2025 机甲大师超级对抗赛", "level": "国家一等奖" },
+    { "date": "2023.08", "title": "全国大学生光电设计大赛（创意赛）", "level": "东北赛区银奖" }
   ],
   "research_and_competitions": [
     {
       "category": "research",
       "categoryLabel": "科研经历",
-      "period": "2025 — 2026（待补充）",
-      "title": "基于流匹配与物理引导的人形机器人全身运动控制研究",
-      "org": "实验室 / 课题组名称（待补充）",
-      "role": "核心成员 / 第一作者",
-      "summary": "探索将条件流匹配（Conditional Flow Matching）与 Sim-to-Real 强化学习全身小脑结合，在保证双足接触力学与抗扰稳定性的前提下实现高频多模态全身运动生成。",
-      "metrics": ["Sim-to-Real RL", "Flow Matching", "Whole-Body Control"],
-      "link": "https://youngboydontkill.github.io/diffusion-tutorial/chapter15.html",
-      "linkText": "查看相关技术笔记 →"
-    },
-    {
-      "category": "competition",
-      "categoryLabel": "竞赛经历",
-      "period": "202X（待补充）",
-      "title": "全国大学生机器人大赛 / RoboMaster / 人工智能挑战赛（示例占位）",
-      "org": "赛事主办方 · 获奖等级（如国家级一等奖）",
-      "role": "算法负责人 / 电控与运动规划",
-      "summary": "负责感知定位、轨迹优化与实时控制算法落地，在真实硬件平台上完成闭环调试与高强度赛场对抗。（后续可替换为你的真实竞赛项目、奖项与现场照片）",
-      "metrics": ["国家级奖项（待填）", "实时控制", "硬件落地"],
+      "period": "硕士研究课题",
+      "title": "T-GMP：人形机器人复杂地形多风格行走策略算法研究",
+      "org": "哈尔滨工业大学 · 航天学院",
+      "role": "核心研究",
+      "summary": "利用少量专家状态-地形演示学习与地形相关的动作潜空间。使用 CVAE 学习地形条件动作先验，再将该先验接入对抗学习训练，使策略能根据当前地形自适应切换更平滑、更拟人的全身协调行走风格。",
+      "metrics": ["CVAE Action Prior", "Adversarial RL", "Multi-Style Locomotion"],
       "link": "",
       "linkText": ""
     },
     {
       "category": "research",
       "categoryLabel": "科研经历",
-      "period": "202X（待补充）",
-      "title": "大模型推理优化与具身视觉-语言-动作（VLA）系统探索",
-      "org": "独立研究 / 合作项目",
-      "role": "项目发起人",
-      "summary": "系统梳理从 Transformer 基座、KV-Cache 推理加速到视觉-语言-动作双塔流匹配模型的完整技术栈，并沉淀为开源互动教程与白盒实验代码。",
-      "metrics": ["VLA", "LLM Inference", "Open Source"],
-      "link": "https://youngboydontkill.github.io/robotics-from-zero/",
-      "linkText": "查看开源课程 →"
+      "period": "硕士研究课题",
+      "title": "Guide-Walk：人形机器人多地形端到端导航算法研究",
+      "org": "哈尔滨工业大学 · 航天学院",
+      "role": "核心研究",
+      "summary": "提出统一的端到端“导航—行走”一体化框架，将高层自主导航与低层全身运动控制深度结合，使人形机器人能够在不同类型、不同难度的复杂地形中自主规划路径并稳定行走。",
+      "metrics": ["End-to-End Navigation", "Whole-Body Control", "Complex Terrain"],
+      "link": "",
+      "linkText": ""
+    },
+    {
+      "category": "competition",
+      "categoryLabel": "竞赛经历",
+      "period": "2026.06 — 2026.08",
+      "title": "CRAIC 人形机器人感知运控算法研发（国家二等奖）",
+      "org": "第 29 届 CRAIC 机器人及人工智能挑战赛",
+      "role": "核心成员",
+      "summary": "复现浙大 SSR 基于深度的感知运控算法并迁移至 mjlab 训练，完成仿真到真机部署全流程，单一策略稳定通过斜坡、起伏、台阶等复杂地形；部署 NVIDIA Fast-Foundation-Stereo 双目基座模型至边缘端，利用双目 IR 无噪深度图显著缩小 Sim-to-Real Gap。",
+      "metrics": ["mjlab", "Fast-Foundation-Stereo", "Depth RL", "Sim-to-Real"],
+      "link": "",
+      "linkText": ""
+    },
+    {
+      "category": "competition",
+      "categoryLabel": "竞赛经历",
+      "period": "2025.06 — 2025.08",
+      "title": "CRAIC 人形机器人 RL 运控算法研发（国家二等奖）",
+      "org": "第 28 届 CRAIC 机器人及人工智能挑战赛",
+      "role": "队长",
+      "summary": "基于 Isaac Lab 搭建高保真仿真训练环境，针对全尺寸人形机器人平衡控制与姿态调整需求设计 PPO 强化学习方案，实现跨越斜坡、台阶、碎石路面等多地形能力；完成算法在 Isaac Gym、Isaac Lab、Gauss Gym、MuJoCo Lab 多平台间的迁移验证。",
+      "metrics": ["Isaac Lab", "PPO", "Full-Size Humanoid", "Multi-Platform"],
+      "link": "",
+      "linkText": ""
+    },
+    {
+      "category": "competition",
+      "categoryLabel": "竞赛经历",
+      "period": "2024.08 — 2025.08",
+      "title": "RoboMaster 全自动哨兵机器人定位算法研发（全国 12 强）",
+      "org": "RoboMaster 机甲大师超级对抗赛",
+      "role": "第一负责人 | 导航组组长",
+      "summary": "基于 FAST-LIO2 框架优化激光雷达与 IMU 融合方案，针对高速移动场景提出基于先验地图的定位算法提升动态鲁棒性；基于 PPICP 设计定位初始化点云配准，并引入 Nature 论文 M-detector 进行动态障碍物去除，解决复杂地形点云匹配失败问题。",
+      "metrics": ["FAST-LIO2", "PPICP", "M-detector", "LiDAR-IMU SLAM"],
+      "link": "",
+      "linkText": ""
+    },
+    {
+      "category": "competition",
+      "categoryLabel": "竞赛经历",
+      "period": "2023.08 — 2024.08",
+      "title": "RoboMaster 辅助瞄准系统（能量机关）研发（国家一等奖）",
+      "org": "RoboMaster 机甲大师超级对抗赛",
+      "role": "第一负责人",
+      "summary": "基于单目 PnP 恢复识别目标的三维位置与姿态；基于 Ceres 优化库利用非线性最小二乘对运动数据进行拟合，实时预测弹道落点并解算对应云台控制位姿。",
+      "metrics": ["Monocular PnP", "Ceres Solver", "Nonlinear Fitting"],
+      "link": "",
+      "linkText": ""
     }
   ],
   "hobbies": {
     "photography": {
       "intro": "在算法与代码的理性世界之外，用快门定格光影、街头情绪与山海瞬间。后续只需把你的实拍照片放到 static/photos/ 并在 profile.json 替换图片路径即可自动展示。",
-      "gear": ["主机身（待填，如 Sony A7M4 / Fuji X-T5）", "常用镜头（待填，如 35mm f/1.4 · 85mm f/1.8）", "后期风格：胶片质感 / 低饱和光影"],
+      "gear": ["主机身（待补充）", "常用镜头（待补充）", "后期风格：光影与街头纪实"],
       "photos": [
         {
           "title": "暮色城市天际线（示例占位）",
-          "location": "城市 · 傍晚",
+          "location": "哈尔滨 / 绵阳 · 傍晚",
           "exif": "35mm · f/2.0 · 1/250s · ISO 400",
-          "story": "蓝调时刻的最后一缕暖光穿过高楼玻璃幕墙。（替换为你的实拍作品）",
+          "story": "蓝调时刻的最后一缕暖光穿过城市建筑。（后续可替换为你的实拍作品）",
           "palette": ["#1e3a8a", "#ea580c", "#fbbf24"],
           "image": ""
         },
@@ -99,7 +151,7 @@
           "title": "雨夜街头霓虹（示例占位）",
           "location": "街头 · 夜景",
           "exif": "50mm · f/1.4 · 1/125s · ISO 1600",
-          "story": "积水倒映出城市的另一重几何对称。（替换为你的实拍作品）",
+          "story": "积水倒映出城市的另一重几何对称。（后续可替换为你的实拍作品）",
           "palette": ["#0f172a", "#0284c7", "#a855f7"],
           "image": ""
         },
@@ -107,14 +159,14 @@
           "title": "山脊晨雾与风（示例占位）",
           "location": "自然 · 清晨",
           "exif": "85mm · f/2.8 · 1/1000s · ISO 100",
-          "story": "黎明前登顶时，云海刚好漫过远处的山脊线。（替换为你的实拍作品）",
+          "story": "黎明前登顶时，云海刚好漫过远处的山脊线。（后续可替换为你的实拍作品）",
           "palette": ["#064e3b", "#10b981", "#e2e8f0"],
           "image": ""
         }
       ]
     },
     "music": {
-      "intro": "写代码与推公式时离不开的背景能量场。这里记录近期循环的专辑、歌单与演奏/听歌随想（支持后续填入网易云 / Spotify / Apple Music 链接）。",
+      "intro": "写代码与推公式时离不开的背景能量场。这里记录近期循环的专辑、歌单与听歌随想（后续可随时补充你的真实歌单与最爱歌手）。",
       "nowPlaying": {
         "title": "待填入你最近单曲循环的歌名",
         "artist": "歌手 / 乐队",
@@ -122,10 +174,10 @@
       },
       "shelves": [
         {
-          "genre": "Post-Rock / 器乐后摇",
+          "genre": "Post-Rock / 器乐",
           "album": "示例：最适合深夜推公式的器乐专辑",
           "artist": "待补充你喜欢的乐队/音乐人",
-          "note": "层层递进的吉他音墙和鼓点，特别适合进入深度心流状态。",
+          "note": "层层递进的音墙和鼓点，特别适合进入深度心流状态。",
           "accent": "#6366f1"
         },
         {
@@ -138,15 +190,15 @@
         {
           "genre": "Classical / 电影原声 OST",
           "album": "示例：宏观叙事与沉浸配乐",
-          "artist": "如 Hans Zimmer / 久石让（待替换）",
+          "artist": "待补充你常听的配乐大师",
           "note": "在长文写作与系统架构设计时带来安静而开阔的思考空间。",
           "accent": "#14b8a6"
         }
       ]
     },
     "fitness": {
-      "intro": "像调试机器人动力学一样打磨自己的身体——规律力量训练、核心稳定与有氧耐力，保持高能量状态迎接长期硬核科研。",
-      "split": "当前训练分化（待替换）：推 / 拉 / 腿（PPL）+ 每周 2 次有氧跑",
+      "intro": "像调试人形机器人动力学一样打磨自己的身体——规律力量训练、核心稳定与有氧耐力，保持高能量状态迎接长期硬核科研。",
+      "split": "当前训练分化（待补充）：推 / 拉 / 腿（PPL）+ 每周有氧跑",
       "stats": [
         { "label": "每周训练频次", "value": "4~5 次", "target": "保持全年规律打卡", "pct": 85 },
         { "label": "深蹲 / 硬拉 / 卧推 PR", "value": "待补充 kg", "target": "渐进超负荷记录", "pct": 72 },

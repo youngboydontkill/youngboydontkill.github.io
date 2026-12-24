@@ -325,6 +325,37 @@ def build():
             "url": "index.html#research",
         })
 
+    # Awards strip (rendered cleanly below Research & Competitions)
+    awards_list = profile.get("awards", [])
+    awards_html = ""
+    if awards_list:
+        award_items = "".join(
+            f'<div class="split-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">'
+            f'<div><strong style="color:var(--text);margin-bottom:2px;">🏆 {esc(a["title"])}</strong>'
+            f'<span>{esc(a["date"])}</span></div>'
+            f'<span class="period-badge" style="flex-shrink:0;">{esc(a["level"])}</span></div>'
+            for a in awards_list
+        )
+        awards_html = f"""
+      <div class="glass-card" style="padding:20px 24px;margin-top:20px;">
+        <div style="font-size:0.85rem;font-weight:800;color:var(--accent);letter-spacing:0.06em;margin-bottom:12px;">HONORS &amp; AWARDS · 荣誉奖项</div>
+        <div class="cards-2" style="gap:12px;">{award_items}</div>
+      </div>"""
+        for a in awards_list:
+            search_index.append({
+                "type": "荣誉奖项",
+                "title": f"{a['title']} · {a['level']}",
+                "desc": a["date"],
+                "tags": "奖项 荣誉 竞赛",
+                "url": "index.html#research",
+            })
+
+    # Dynamic Bento Stats from profile.json
+    bento_stats_html = "".join(
+        f'<div class="stat-box"><strong>{esc(st["value"])}</strong><span>{esc(st["label"])}</span></div>'
+        for st in site.get("stats", [])
+    )
+
     # Section 3: Personal Hobbies (Photography / Music / Fitness)
     hobbies = profile["hobbies"]
     photo = hobbies["photography"]
@@ -452,10 +483,7 @@ def build():
           </div>
         </div>
         <div class="bento-stats">
-          <div class="stat-box"><strong>3 套</strong><span>在线专题课程</span></div>
-          <div class="stat-box"><strong>{len(posts)} 篇</strong><span>花园随笔笔记</span></div>
-          <div class="stat-box"><strong>3 项</strong><span>生活热爱专栏</span></div>
-          <div class="stat-box"><strong>Auto CI</strong><span>Actions 自动编译</span></div>
+          {bento_stats_html}
         </div>
         <div class="social-row">
           <a class="social-chip" href="{esc(site["github"])}" target="_blank" rel="noopener">GitHub ↗</a>
@@ -491,6 +519,7 @@ def build():
         </div>
       </div>
       <div class="cards-3">{"".join(exp_cards)}</div>
+      {awards_html}
     </section>
 
     <!-- 3. Personal Hobbies (Photography / Music / Fitness) -->
