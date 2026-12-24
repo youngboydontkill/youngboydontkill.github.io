@@ -1111,3 +1111,16 @@ a:hover {
 .music-video figcaption{font-size:.8rem;color:var(--text-muted);margin-top:6px}
 
 .exp-photo-thumb:hover img{transform:none}
+
+/* Post figures & TOC */
+.post-figure { margin: 18px auto; text-align: center; cursor: zoom-in; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-alt); padding: 8px; }
+.post-figure img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto; }
+.post-toc { margin: 0 0 28px; padding: 18px 22px; border-radius: 14px; background: var(--surface-alt); border: 1px solid var(--border); }
+.post-toc-title { font-weight: 800; font-size: 0.92rem; color: var(--accent); margin-bottom: 10px; letter-spacing: 0.04em; }
+.post-toc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 16px; }
+.post-toc li.toc-l2 a { font-weight: 700; color: var(--text); font-size: 0.9rem; }
+.post-toc li.toc-l3 { padding-left: 14px; }
+.post-toc li.toc-l3 a { color: var(--text-muted); font-size: 0.84rem; }
+.post-toc a:hover { color: var(--accent); }
+.prose ol { margin: 10px 0 14px 22px; }
+.prose li.sub-item { margin-left: 20px; list-style-type: circle; }

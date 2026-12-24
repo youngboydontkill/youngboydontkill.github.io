@@ -70,9 +70,19 @@ def markdown_to_html(md_text: str) -> str:
     text = re.sub(r"(?<!\\)\$(?!\s)([^\n$]+?)(?<!\s)\$", save_im, text)
 
     def fmt_inline(s: str) -> str:
+        s = re.sub(
+            r"!\[([^\]]*)\]\(([^)]+)\)",
+            lambda m: (
+                f'<figure class="post-figure photo-frame" data-img="{html.escape(m.group(2), quote=True)}" '
+                f'data-caption="{html.escape(m.group(1), quote=True)}">'
+                f'<img src="{html.escape(m.group(2), quote=True)}" alt="{html.escape(m.group(1), quote=True)}" loading="lazy">'
+                f'</figure>'
+            ),
+            s,
+        )
         s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
         s = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<em>\1</em>", s)
-        s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
+        s = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
         s = re.sub(r"@@IC_(\d+)@@", lambda m: f"<code>{html.escape(inline_codes[int(m.group(1))])}</code>", s)
 
         def restore_m(m):
@@ -85,7 +95,7 @@ def markdown_to_html(md_text: str) -> str:
 
         return re.sub(r"@@M_(\d+)@@", restore_m, s)
 
-    out, lines = [], text.splitlines()
+    out, toc_items, lines = [], [], text.splitlines()
     i, n = 0, len(lines)
     while i < n:
         s = lines[i].strip()
@@ -100,28 +110,55 @@ def markdown_to_html(md_text: str) -> str:
             out.append(fmt_inline(s))
             i += 1
             continue
+        m_img = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", s)
+        if m_img:
+            out.append(fmt_inline(s))
+            i += 1
+            continue
         mh = re.match(r"^(#{1,4})\s+(.+)$", s)
         if mh:
             lvl = len(mh.group(1))
-            out.append(f"<h{lvl}>{fmt_inline(mh.group(2).strip())}</h{lvl}>")
+            raw_h = mh.group(2).strip()
+            hid = f"sec-{len(toc_items) + 1}"
+            if lvl in (2, 3):
+                toc_items.append((lvl, hid, re.sub(r"<[^>]+>", "", fmt_inline(raw_h))))
+                out.append(f'<h{lvl} id="{hid}">{fmt_inline(raw_h)}</h{lvl}>')
+            else:
+                out.append(f"<h{lvl}>{fmt_inline(raw_h)}</h{lvl}>")
             i += 1
             continue
         if re.match(r"^-\s+", s):
             items = []
             while i < n and re.match(r"^\s*-\s+", lines[i]):
-                items.append(f"<li>{fmt_inline(re.sub(r'^\\s*-\\s+', '', lines[i]).strip())}</li>")
+                indent = len(lines[i]) - len(lines[i].lstrip(" "))
+                cls = ' class="sub-item"' if indent >= 2 else ""
+                items.append(f"<li{cls}>{fmt_inline(re.sub(r'^\\s*-\\s+', '', lines[i]).strip())}</li>")
                 i += 1
             out.append("<ul>\n" + "\n".join(items) + "\n</ul>")
+            continue
+        if re.match(r"^\d+\.\s+", s):
+            items = []
+            while i < n and re.match(r"^\s*\d+\.\s+", lines[i]):
+                items.append(f"<li>{fmt_inline(re.sub(r'^\\s*\\d+\\.\\s+', '', lines[i]).strip())}</li>")
+                i += 1
+            out.append("<ol>\n" + "\n".join(items) + "\n</ol>")
             continue
         para = []
         while i < n:
             cur = lines[i].strip()
-            if not cur or re.match(r"^(#{1,4}\s+|-\s+|@@(CB|M)_\d+@@$)", cur):
+            if not cur or re.match(r"^(#{1,4}\s+|-\s+|\d+\.\s+|!\[|@@(CB|M)_\d+@@$)", cur):
                 break
             para.append(fmt_inline(cur))
             i += 1
         if para:
             out.append("<p>" + " ".join(para) + "</p>")
+    if sum(1 for lvl, _, _ in toc_items if lvl == 2) >= 4:
+        toc_links = "".join(
+            f'<li class="toc-l{lvl}"><a href="#{hid}">{html.escape(label)}</a></li>'
+            for lvl, hid, label in toc_items
+        )
+        toc_html = f'<nav class="post-toc" aria-label="文章目录"><div class="post-toc-title">📑 文章目录</div><ul>{toc_links}</ul></nav>'
+        return toc_html + "\n" + "\n".join(out)
     return "\n".join(out)
 
 

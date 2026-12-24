@@ -286,14 +286,5 @@
       "tags": ["Transformer", "Pretraining", "Inference", "LLM Agents"]
     }
   ],
-  "external_notes": [
-    {
-      "name": "Human2Humanoid 调研笔记（飞书知识库）",
-      "badge": "飞书云文档 · 2026.11",
-      "accent": "sky",
-      "description": "围绕数据鸿沟、运动学鸿沟、动力学控制鸿沟与环境鸿沟，系统梳理人形机器人动作数据集、动作重定向（GMR / OmniRetarget / GVHMR 等）、General Motion Tracking（OmniH2O / TWIST / BeyondMimic / BFM-Zero / SONIC 等）及感知全身运动跟踪。",
-      "siteUrl": "https://xcnyvslrmt36.feishu.cn/wiki/Lk4PwojjXi12pnk53AQc7geWnuc",
-      "tags": ["Human2Humanoid", "Motion Retargeting", "Motion Tracking", "BFM"]
-    }
-  ]
+  "external_notes": []
 }
